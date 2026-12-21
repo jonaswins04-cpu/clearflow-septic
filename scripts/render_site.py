@@ -622,11 +622,11 @@ def installation_page():
   <div class="prose">
     <h2>Three ways a field gets built</h2>
     <h3>Conventional</h3>
-    <p>Where the soil accepts water and the setbacks to wells, property lines, and water leave enough room, a gravity trench field is still the right system. Less equipment to maintain, and a straightforward tank and field.</p>
+    <p>Where the soil accepts effluent and the setbacks to wells, property lines, and water bodies leave enough room, a gravity trench field is still the right system. Less equipment to maintain, and a straightforward tank and field.</p>
     <h3>Pressure distribution, timed dosing</h3>
     <p>When the field needs effluent metered evenly instead of dumped at the near end, we build a pressure distribution system. PVC laterals with control valves sit on washed drain rock over a laser-graded bed. A pump and panel dose the field on a timer so the whole bed shares the load. Inspection ports stay accessible after the boulders and final grade go in.</p>
     <h3>Sand mounds</h3>
-    <p>High groundwater, shallow restrictive soil, or a well and a creek that squeeze the usable area call for a raised sand mound. We have built them in Gold Creek and, on a regional project, in Prince George: twin tanks, risers to grade, a sand bed shot in flat, then pressurized laterals on gravel. The mound is a design response to the water, not a workaround.</p>
+    <p>High groundwater, shallow restrictive soil, or a well and a creek that squeeze the usable area call for a raised sand mound. We have built them in Gold Creek and, on a regional project, in Prince George: twin tanks, risers to grade, a sand bed shot in flat, then pressurized laterals on gravel. The mound is a design response to the groundwater, not a workaround.</p>
     <h2>What the install includes</h2>
     <ul>
       <li>Excavation and access, including tight yards and sloped ground</li>
@@ -643,7 +643,7 @@ def installation_page():
   <div style="margin-top:28px">{gallery_html}</div>
   <div style="margin-top:28px">{cross([
     ("/projects#pressure-distribution", "Pressure distribution photos", "The bed, the laterals, and the laser grade."),
-    ("/projects#gold-creek", "Gold Creek sand mound", "A local mound for setbacks and water."),
+    ("/projects#gold-creek", "Gold Creek sand mound", "A local mound for setbacks and a high water table."),
     ("/services/site-evaluation-design", "Site evaluation", "The ground decides the system before we price it."),
 ])}</div>
 </div></section>'''
@@ -668,8 +668,8 @@ def repairs_page():
     return f'''{hero}
 <section class="section"><div class="wrap">
   <div class="prose" style="max-width:760px">
-    <p>The tank fills. The lowest drain gurgles. Then sewage shows up in the tub or on the floor, and the first quote you hear is for a brand-new field. Stop there. Between the tank and the disposal field sits a distribution box. If that box is buried, shifted, or packed solid, effluent cannot leave it. The field downstream can still be perfectly able to take water. You are backing up because of a restriction, not because the whole system is dead.</p>
-    <p>That repair — clearing or replacing the D-box, fixing a cracked 4-inch line, and leaving a riser you can actually find — often saves the existing field. Compared with a full system replacement, it often saves the homeowner tens of thousands of dollars. We only price a new field when the locate shows the field itself will not take water.</p>
+    <p>The tank fills. The lowest drain gurgles. Then sewage shows up in the tub or on the floor, and the first quote you hear is for a brand-new field. Stop there. Between the tank and the disposal field sits a distribution box. If that box is buried, shifted, or packed solid, effluent cannot leave it. The field downstream can still be perfectly able to take effluent. You are backing up because of a restriction, not because the whole system is dead.</p>
+    <p>That repair — clearing or replacing the D-box, fixing a cracked 4-inch line, and leaving a riser you can actually find — often saves the existing field. Compared with a full system replacement, it often saves the homeowner tens of thousands of dollars. We only price a new field when the locate shows the field itself will not take effluent.</p>
   </div>
   <div class="cta-panel">
     <h2>Book a diagnostic locate before a replacement.</h2>
@@ -695,7 +695,7 @@ def repairs_page():
     <li><strong>Trees, or a lid nobody can find.</strong> Roots follow the pipe. A buried lid means the box has not been opened in years.</li>
     <li><strong>It fails on a heavy day.</strong> Laundry, guests, or a big rain is what sets it off.</li>
   </ul>
-  <p>If sewage is standing across the whole field, or the soil will not take water even with the box open, the field is the problem. We will say so.</p>
+  <p>If sewage is standing across the whole field, or the soil will not take effluent even with the box open, the field is the problem. We will say so.</p>
 
   <h2 style="margin-top:48px">D-box locate &amp; riser upgrade</h2>
   <div style="margin-top:16px">{story}</div>
@@ -735,8 +735,8 @@ def design_page():
 <section class="section"><div class="wrap prose">
   <h2>What we look at</h2>
   <ul>
-    <li>Soil in test pits — depth, texture, and where the water sits</li>
-    <li>Setbacks to wells, water, buildings, and property lines</li>
+    <li>Soil in test pits — depth, texture, and where the groundwater sits</li>
+    <li>Setbacks to wells, water bodies, buildings, and property lines</li>
     <li>Slope and a place the machine can actually work</li>
     <li>The house, the shop, and how many people the system has to serve</li>
     <li>What is already in the ground, if this is a replacement</li>
@@ -888,7 +888,7 @@ def fernie_page():
   <p>In Fernie and Sparwood themselves, <a href="/services/utilities">utility excavation</a> covers water lines, sanitary and storm tie-ins, and other service trenching. Outside the serviced streets, the work is septic: <a href="/services/installation">installation</a>, <a href="/services/repairs">repair and d-box locate</a>, and <a href="/services/real-estate-assessments">assessments</a> when a chalet or an acreage is changing hands.</p>
   <h2>What changes the design here</h2>
   <ul>
-    <li>Slope and where the field can sit without concentrating water at the low end</li>
+    <li>Slope and where the field can sit without concentrating effluent at the low end</li>
     <li>Setbacks to creeks, the Elk River, and wells</li>
     <li>Shallow soils and seasonal water that push a system into pressure distribution or a mound</li>
     <li>Winter access for tanks, sand, and rock</li>
@@ -913,7 +913,7 @@ def columbia_page():
     )
     return f'''{hero}
 <section class="section"><div class="wrap prose">
-  <h2>Water on both sides of the problem</h2>
+  <h2>Wells, lakes, and setbacks</h2>
   <p>Invermere, Windermere, Fairmont, Canal Flats, Radium, and Golden share a pattern: a well, a lake or a river, and a building envelope that does not leave a casual trench field. Setbacks decide the system. Where the soil and the distances allow it, we install a conventional field. Where they do not, the honest options are pressure distribution with timed dosing or a raised sand mound. We have built both.</p>
   <p>Golden and the Columbia reach add highway distance. We still take the work. Say where the property is in the first call and we will tell you if the travel fits the job.</p>
   <h2>Sales, shops, and town services</h2>
@@ -940,7 +940,7 @@ FAQS = [
     ),
     (
         "What are the signs a septic system is failing?",
-        "Slow drains in more than one fixture, sewage odour near the tank or the field, standing water or unusually green grass over the field, gurgling, or an alarm on a pump system. Sewage backing into the house means call now. A single slow sink is often just a drain, not a field.",
+        "Slow drains in more than one fixture, sewage odour near the tank or the field, standing effluent or unusually green grass over the field, gurgling, or an alarm on a pump system. Sewage backing into the house means call now. A single slow sink is often just a drain, not a field.",
     ),
     (
         "Do you locate distribution boxes and clear roots?",
