@@ -32,6 +32,56 @@
     if (event.key === "Escape") closeMenu();
   });
 
+  var dialog = document.getElementById("lightbox");
+  if (dialog) {
+    var lbImg = dialog.querySelector("img");
+    var lbCap = dialog.querySelector("figcaption");
+    var items = [];
+    var index = 0;
+    function show(i) {
+      if (!items.length) return;
+      index = (i + items.length) % items.length;
+      lbImg.src = items[index].src;
+      lbImg.alt = items[index].alt;
+      lbCap.textContent = items[index].cap;
+    }
+    document.querySelectorAll(".gallery").forEach(function (gallery) {
+      var tiles = Array.prototype.slice.call(gallery.querySelectorAll(".tile"));
+      tiles.forEach(function (tile, i) {
+        tile.addEventListener("click", function () {
+          items = tiles.map(function (t) {
+            return {
+              src: t.getAttribute("data-src"),
+              alt: t.getAttribute("data-alt") || "",
+              cap: (t.querySelector(".cap") || {}).textContent || ""
+            };
+          });
+          show(i);
+          dialog.showModal();
+        });
+      });
+    });
+    dialog.querySelector(".lb-close").addEventListener("click", function () { dialog.close(); });
+    dialog.querySelector(".lb-prev").addEventListener("click", function () { show(index - 1); });
+    dialog.querySelector(".lb-next").addEventListener("click", function () { show(index + 1); });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    var startX = 0;
+    dialog.addEventListener("touchstart", function (event) {
+      startX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    dialog.addEventListener("touchend", function (event) {
+      var dx = event.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    document.addEventListener("keydown", function (event) {
+      if (!dialog.open) return;
+      if (event.key === "ArrowRight") show(index + 1);
+      if (event.key === "ArrowLeft") show(index - 1);
+    });
+  }
+
   var form = document.getElementById("quote-form");
   if (!form) return;
   form.setAttribute("novalidate", "novalidate");

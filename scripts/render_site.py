@@ -369,6 +369,15 @@ def shell(path, title, description, main, schemas, preload=False, robots="index,
 {contact_block()}
 </main>
 {footer()}
+<dialog id="lightbox" class="lightbox" aria-label="Photo">
+  <button class="lb-close" type="button">Close</button>
+  <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <button class="lb-next" type="button" aria-label="Next photo">›</button>
+  <figure>
+    <img alt="" width="1200" height="900">
+    <figcaption></figcaption>
+  </figure>
+</dialog>
 <script src="/js/site.js" defer></script>
 </body>
 </html>
@@ -419,9 +428,59 @@ ALT = {
 }
 
 
+# Append a ("photo-stem", "Short caption") pair when new utility photos are added.
+UTILITY_SHOTS = [
+    ("pd-sand-grade-1200", "Excavator and laser"),
+    ("pd-drain-rock-1200", "Open excavation"),
+    ("repair-riser-dig-1200", "Yard excavation"),
+    ("pg-laterals-1200", "Trench line"),
+    ("pg-manifold-1200", "Track loader"),
+    ("gc-geotextile-1200", "Equipment on the bed"),
+]
+PD_SHOTS = [
+    ("pd-finished-1200", "Finished bed"),
+    ("pd-laterals-1200", "Distribution laterals"),
+    ("pd-drain-rock-1200", "Drain rock bed"),
+    ("pd-sand-grade-1200", "Laser-graded sand"),
+]
+PG_SHOTS = [
+    ("pg-mound-done-1200", "Finished mound"),
+    ("pg-log-home-1200", "Risers at grade"),
+    ("pg-twin-tanks-1200", "Twin tanks"),
+    ("pg-manifold-1200", "Manifold and laterals"),
+    ("pg-laterals-1200", "Mound laterals"),
+    ("pg-sand-grade-1200", "Graded sand bed"),
+]
+GC_SHOTS = [
+    ("gc-geotextile-1200", "Geotextile cover"),
+    ("gc-lids-1200", "Tank lids"),
+    ("gc-gravel-1200", "Gravel bed"),
+    ("gc-fence-1200", "Fence-line mound"),
+]
+REPAIR_SHOTS = [
+    ("repair-roots-1200", "Root intrusion"),
+    ("repair-cracked-pipe-1200", "Cracked 4-inch pipe"),
+    ("repair-wood-box-1200", "Wooden access box"),
+    ("repair-riser-upgrade-1200", "Green poly riser"),
+    ("repair-new-tank-1200", "Tank and risers"),
+    ("repair-grade-1200", "Yard restored"),
+]
+
+
 def gallery(stems_caps):
-    items = "\n".join(figure(stem, ALT[stem], cap) for stem, cap in stems_caps)
-    return f'<div class="gallery">{items}</div>'
+    tiles = []
+    for stem, cap in stems_caps:
+        alt = ALT[stem]
+        tiles.append(
+            f'<button class="tile" type="button" data-src="/photos/{stem}.jpg" data-alt="{esc(alt)}">'
+            f'{pic(stem, alt)}<span class="cap">{esc(cap)}</span></button>'
+        )
+    return '<div class="gallery">' + "\n".join(tiles) + "</div>"
+
+
+def job_block(anchor, title, note, shots):
+    note_html = f'<p class="note">{note}</p>' if note else ""
+    return f'<section class="job" id="{anchor}"><div class="wrap"><h2>{title}</h2>{note_html}{gallery(shots)}</div></section>'
 
 
 def home():
@@ -456,96 +515,22 @@ def home():
     <p class="hero-note"><a href="/services/repairs">Sewage backup? Start with a D-box locate.</a></p>
   </div>
 </section>
-<section class="backup-band" aria-label="Septic backup diagnostic">
-  <div class="wrap backup-grid">
-    <div>
-      <h2>A backup is often the distribution box, not a new system.</h2>
-      <p class="lede">We locate the buried D-box and repair the box, the pipe, or the riser. Call before you pay for a new field.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
-        <a class="btn btn-line" href="/services/repairs">See the D-box repair</a>
-      </div>
-    </div>
-    <a class="backup-photo" href="/services/repairs">
-      {pic("repair-riser-upgrade-1200", ALT["repair-riser-upgrade-1200"])}
-      <span class="cap">D-box locate &amp; riser upgrade</span>
-    </a>
-  </div>
-</section>
-<section class="section" id="services">
+{job_block("services", "City and municipal utilities", "Water lines, sanitary and storm sewer tie-ins, and municipal trenching. Based in Wasa. We travel all across British Columbia.", UTILITY_SHOTS)}
+<section class="job" id="systems">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Septic work and utility excavation</h2>
-    </div>
-    <div class="svc-grid">
-      <a class="svc" href="/services/utilities">
-        <div class="svc-body">
-          <h3>City and municipal utilities</h3>
-          <p>Water lines, sanitary sewer tie-ins, and storm connections in Cranbrook, Kimberley, Fernie, Sparwood, Invermere, and Golden.</p>
-        </div>
-      </a>
-      <a class="svc" href="/services/installation">
-        <div class="media">{pic("pd-laterals-1200", ALT["pd-laterals-1200"])}</div>
-        <div class="svc-body">
-          <h3>Septic installation</h3>
-          <p>Conventional fields, pressure distribution timed dosing, and sand mounds.</p>
-        </div>
-      </a>
-      <a class="svc" href="/services/repairs">
-        <div class="media">{pic("repair-roots-1200", ALT["repair-roots-1200"])}</div>
-        <div class="svc-body">
-          <h3>Septic repair and D-box locate</h3>
-          <p>Find the clogged box or broken pipe before anyone prices a new field.</p>
-        </div>
-      </a>
-      <a class="svc" href="/services/site-evaluation-design">
-        <div class="media">{pic("pd-sand-grade-1200", ALT["pd-sand-grade-1200"])}</div>
-        <div class="svc-body">
-          <h3>Site evaluation</h3>
-          <p>Test pits, setbacks, and a system that fits the lot.</p>
-        </div>
-      </a>
-      <a class="svc" href="/services/real-estate-assessments">
-        <div class="media">{pic("pg-log-home-1200", ALT["pg-log-home-1200"])}</div>
-        <div class="svc-body">
-          <h3>Real estate septic assessments</h3>
-          <p>Notes and a repair-or-replace quote for rural sales.</p>
-        </div>
-      </a>
-    </div>
+    <h2>Septic systems</h2>
+    <p class="note"><a href="/services/installation">Installation details</a></p>
+    <h3 id="pressure-distribution">Pressure distribution timed dosing</h3>
+    {gallery(PD_SHOTS)}
+    <h3 id="prince-george">Prince George sand mound</h3>
+    <p class="note">High water table and well and waterbody setbacks.</p>
+    {gallery(PG_SHOTS)}
+    <h3 id="gold-creek">Gold Creek sand mound</h3>
+    {gallery(GC_SHOTS)}
   </div>
 </section>
-<section class="section" id="projects" style="background:#fff">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Recent work</h2>
-      <p class="lede"><a href="/projects">All project photos</a></p>
-    </div>
-    <div class="projects">
-      <article class="project">
-        <div class="media" style="aspect-ratio:4/3">{pic("pd-finished-1200", ALT["pd-finished-1200"])}</div>
-        <div class="project-copy">
-          <h3>Pressure distribution timed dosing</h3>
-          <div class="cta-row"><a class="btn btn-line" href="/projects#pressure-distribution">View photos</a></div>
-        </div>
-      </article>
-      <article class="project reverse">
-        <div class="media" style="aspect-ratio:4/3">{pic("pg-mound-done-1200", ALT["pg-mound-done-1200"])}</div>
-        <div class="project-copy">
-          <h3>Prince George sand mound</h3>
-          <div class="cta-row"><a class="btn btn-line" href="/projects#prince-george">View photos</a></div>
-        </div>
-      </article>
-      <article class="project">
-        <div class="media" style="aspect-ratio:4/3">{pic("gc-geotextile-1200", ALT["gc-geotextile-1200"])}</div>
-        <div class="project-copy">
-          <h3>Gold Creek sand mound</h3>
-          <div class="cta-row"><a class="btn btn-line" href="/projects#gold-creek">View photos</a></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+{job_block("repairs", "Septic repairs, D-box locate and riser upgrades", "A backup does not automatically mean a new system. Often it is a clogged buried D-box restricting effluent flow. A targeted repair can save a full replacement.", REPAIR_SHOTS)}
+<div class="wrap" style="padding-bottom:8px"><a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a> <a class="btn btn-line" href="/services/repairs">D-box locate</a></div>
 <section class="section" id="coverage">
   <div class="wrap">
     <div class="section-head">
@@ -577,29 +562,16 @@ def utilities_page():
         "Water lines, sanitary sewers, and storm connections. Based in Wasa. We travel all across British Columbia.",
     )
     return f'''{hero}
-<section class="section"><div class="wrap prose">
-  <h2>What we dig</h2>
+<section class="section"><div class="wrap">
+  <p>Water lines, sewer tie-ins, and storm trenches for homes and commercial sites. Based in Wasa. We travel all across British Columbia.</p>
   <ul>
-    <li>Water lines, from the main or the property line to the building</li>
-    <li>Sanitary sewer tie-ins</li>
-    <li>Storm sewer connections and drainage piping</li>
-    <li>Municipal utility trenching and service crossings</li>
-    <li>Residential and commercial utility excavation</li>
-    <li>Backfill and grade when the pipe is in</li>
+    <li>Water lines</li>
+    <li>Sanitary and storm sewer tie-ins</li>
+    <li>Municipal utility trenching</li>
   </ul>
-  <p>In Cranbrook, Kimberley, Fernie, Sparwood, Invermere, and the other serviced towns in our area, a lot of new builds and renovations are waiting on a trench, not a septic field. Rural properties stay on septic. We do both, so a property that is half in town and half acreage does not need two contractors who have never met.</p>
-  <h2>How the work runs</h2>
-  <p>Buried utilities are located before excavation. The trench follows the grades and materials the municipality, the engineer, or your plumber has specified — depth, bedding, and the location of the tie-in. We are not a substitute for the city’s own crew or for a plumbing permit that the project still needs. We are the excavation contractor who opens the ground, lays the pipe to that detail, and closes it so the yard or the boulevard can be finished.</p>
-  <p>WorkSafeBC covered. Fully liability insured.</p>
-  <h2>Where this meets septic work</h2>
-  <p>Some properties are on the edge of a service area: sewer at the road, a failing field out back, or a shop that needs water while the house stays on septic. We can quote the utility trench and the septic repair on the same visit. If the lot is fully rural, start with <a href="/services/installation">septic installation</a> or <a href="/services/repairs">repairs</a> instead.</p>
-  <div style="margin-top:22px">{figure("pd-sand-grade-1200", ALT["pd-sand-grade-1200"], "Laser-graded bed")}</div>
-  <h2>Related</h2>
-</div><div class="wrap" style="margin-top:18px">{cross([
-    ("/services/installation", "Septic installation", "Fields, mounds, and pressure systems when the lot is not on city sewer."),
-    ("/services/repairs", "Repairs & diagnostics", "Roots, broken pipe, and tanks — on the private side of the service."),
-    ("/locations/cranbrook-septic", "Cranbrook & Kimberley", "Home base, including the towns with municipal services."),
-])}</div></section>'''
+  <p>WorkSafeBC covered. Fully liability insured. Lines are located before we dig.</p>
+  {gallery(UTILITY_SHOTS)}
+</div></section>'''
 
 
 def installation_page():
@@ -609,43 +581,17 @@ def installation_page():
         "Septic installation in the East Kootenay",
         "Conventional fields, pressure distribution, and sand mounds. Based in Wasa. We travel all across British Columbia.",
     )
-    gallery_html = gallery([
-        ("pd-finished-1200", "Pressure distribution timed dosing"),
-        ("pd-laterals-1200", "Distribution laterals"),
-        ("pd-drain-rock-1200", "Drain rock bed"),
-        ("pd-sand-grade-1200", "Laser-graded sand"),
-        ("gc-geotextile-1200", "Gold Creek sand mound"),
-        ("pg-manifold-1200", "Prince George sand mound"),
-    ])
     return f'''{hero}
 <section class="section"><div class="wrap">
-  <div class="prose">
-    <h2>Three ways a field gets built</h2>
-    <h3>Conventional</h3>
-    <p>Where the soil accepts effluent and the setbacks to wells, property lines, and water bodies leave enough room, a gravity trench field is still the right system. Less equipment to maintain, and a straightforward tank and field.</p>
-    <h3>Pressure distribution, timed dosing</h3>
-    <p>When the field needs effluent metered evenly instead of dumped at the near end, we build a pressure distribution system. PVC laterals with control valves sit on washed drain rock over a laser-graded bed. A pump and panel dose the field on a timer so the whole bed shares the load. Inspection ports stay accessible after the boulders and final grade go in.</p>
-    <h3>Sand mounds</h3>
-    <p>High groundwater, shallow restrictive soil, or a well and a creek that squeeze the usable area call for a raised sand mound. We have built them in Gold Creek and, on a regional project, in Prince George: twin tanks, risers to grade, a sand bed shot in flat, then pressurized laterals on gravel. The mound is a design response to the groundwater, not a workaround.</p>
-    <h2>What the install includes</h2>
-    <ul>
-      <li>Excavation and access, including tight yards and sloped ground</li>
-      <li>Tanks set level, septic and pump tanks where the system needs both</li>
-      <li>Force mains and distribution piping</li>
-      <li>Pumps, floats, and control panels on dosed systems</li>
-      <li>Drain rock, sand, geotextile, and inspection ports to the layout</li>
-      <li>Backfill and final grade</li>
-      <li>A startup check on dose, alarm, and pump cycle where the system has them</li>
-      <li>Photos and as-built notes of what was installed</li>
-    </ul>
-    <p>You get a realistic window at the site visit. Frozen ground and spring runoff move that window. We would rather say so up front than promise a date the weather will miss.</p>
-  </div>
-  <div style="margin-top:28px">{gallery_html}</div>
-  <div style="margin-top:28px">{cross([
-    ("/projects#pressure-distribution", "Pressure distribution photos", "The bed, the laterals, and the laser grade."),
-    ("/projects#gold-creek", "Gold Creek sand mound", "A local mound for setbacks and a high water table."),
-    ("/services/site-evaluation-design", "Site evaluation", "The ground decides the system before we price it."),
-])}</div>
+  <h2 id="pressure-distribution">Pressure distribution timed dosing</h2>
+  <p class="note">Effluent is dosed evenly across the field.</p>
+  {gallery(PD_SHOTS)}
+  <h2 id="prince-george">Prince George sand mound</h2>
+  <p class="note">High water table and well and waterbody setbacks.</p>
+  {gallery(PG_SHOTS)}
+  <h2 id="gold-creek">Gold Creek sand mound</h2>
+  <p class="note">Raised mound for a tight East Kootenay lot.</p>
+  {gallery(GC_SHOTS)}
 </div></section>'''
 
 
@@ -657,70 +603,21 @@ def repairs_page():
         "A backup does not automatically mean a new system. Often it is a buried, clogged, or root-choked distribution box. Based in Wasa. We travel all across British Columbia.",
         quote_label="Request a diagnostic locate",
     )
-    story = gallery([
-        ("repair-roots-1200", "Root intrusion"),
-        ("repair-cracked-pipe-1200", "Cracked 4-inch pipe"),
-        ("repair-wood-box-1200", "Wooden access box"),
-        ("repair-riser-upgrade-1200", "D-box locate & riser upgrade"),
-        ("repair-riser-dig-1200", "Opening the riser"),
-        ("repair-grade-1200", "Yard restored"),
-    ])
     return f'''{hero}
-<section class="section"><div class="wrap">
-  <div class="prose" style="max-width:760px">
-    <p>The tank fills. The lowest drain gurgles. Then sewage shows up in the tub or on the floor, and the first quote you hear is for a brand-new field. Stop there. Between the tank and the disposal field sits a distribution box. If that box is buried, shifted, or packed solid, effluent cannot leave it. The field downstream can still be perfectly able to take effluent. You are backing up because of a restriction, not because the whole system is dead.</p>
-    <p>That repair — clearing or replacing the D-box, fixing a cracked 4-inch line, and leaving a riser you can actually find — often saves the existing field. Compared with a full system replacement, it often saves the homeowner tens of thousands of dollars. We only price a new field when the locate shows the field itself will not take effluent.</p>
-  </div>
-  <div class="cta-panel">
-    <h2>Book a diagnostic locate before a replacement.</h2>
-    <p class="lede">Call or send the property address. If sewage is in the house right now, call.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
-      <a class="btn btn-line" href="#contact">Request a diagnostic locate</a>
-    </div>
-  </div>
-
-  <h2 style="margin-top:48px">How a D-box locate works</h2>
-  <ol>
-    <li><strong>Find the buried box.</strong> Trace it from the tank outlet and open the ground.</li>
-    <li><strong>See where the flow stops.</strong> The D-box, a tank inlet or outlet baffle, or a cracked 4-inch line.</li>
-    <li><strong>Repair that part.</strong> Clear or replace the box, replace the pipe, and set a watertight green riser to grade.</li>
-  </ol>
-
-  <h2 id="signs" style="margin-top:48px">Signs it might be a clogged D-box or pipe, not a dead field</h2>
+<section class="section" id="signs"><div class="wrap">
+  <p>A backup does not automatically mean a new system. Often it is a clogged buried D-box restricting effluent flow. A targeted repair can save a full replacement.</p>
   <ul>
-    <li><strong>It comes and goes.</strong> A pump-out buys a few weeks, then the backup returns.</li>
-    <li><strong>The lowest drain goes first.</strong> A tub or basement fixture holds sewage while the rest of the house is only slow.</li>
-    <li><strong>The whole field is not soaked.</strong> The wet spot is by the tank or the old box, not across the bed.</li>
-    <li><strong>Trees, or a lid nobody can find.</strong> Roots follow the pipe. A buried lid means the box has not been opened in years.</li>
-    <li><strong>It fails on a heavy day.</strong> Laundry, guests, or a big rain is what sets it off.</li>
+    <li>Locate the buried box</li>
+    <li>Clear roots or replace cracked 4-inch pipe</li>
+    <li>Upgrade the riser so it can be serviced</li>
   </ul>
-  <p>If sewage is standing across the whole field, or the soil will not take effluent even with the box open, the field is the problem. We will say so.</p>
-
-  <h2 style="margin-top:48px">D-box locate &amp; riser upgrade</h2>
-  <div style="margin-top:16px">{story}</div>
-  <h2 style="margin-top:36px">What a clogged D-box does</h2>
-  <p>Sewage leaves the tank, hits the box, and should split to the field. If the box is packed with roots or has shifted, the flow stops there and comes back into the house. The field past the box can still be fine. We open it and show you what we find before recommending a repair or a replacement.</p>
-
-  <div class="prose" style="max-width:760px">
-    <h2>When the tank is the part that failed</h2>
-    <p>Some locates end at the tank: a cracked shell, a baffle that has dropped, or a buried lid so the tank was never pumped. That is still not automatically a new field. A new tank, new inlet and outlet piping, and risers to grade put the house back in service while the field stays. If both the tank and the field are finished, that is a replacement, and we price it as one.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
+    <a class="btn btn-line" href="#contact">Request a diagnostic locate</a>
   </div>
-  <div style="margin-top:16px">{figure("repair-new-tank-1200", ALT["repair-new-tank-1200"], "Tank replacement")}</div>
-
-  <div class="cta-panel">
-    <h2>Call before you pay for a full replacement.</h2>
-    <p class="lede">778-392-6313. Tell us the town, whether sewage is in the house, and whether anyone has already pumped the tank. We will book a diagnostic locate.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
-      <a class="btn btn-line" href="#contact">Request a diagnostic locate</a>
-    </div>
-  </div>
-  <div style="margin-top:28px">{cross([
-    ("/services/installation", "When it really is a new field", "Pressure systems and sand mounds if the locate says the field is done."),
-    ("/projects#repairs", "More repair photos", "The same jobs, in the project gallery."),
-    ("/services/real-estate-assessments", "Selling with a known backup", "Written notes while subjects are still open."),
-])}</div>
+  <h2>D-box locate and riser upgrades</h2>
+  {gallery(REPAIR_SHOTS)}
+  <p class="note">If the field will not take effluent with the box open, we say so.</p>
 </div></section>'''
 
 
@@ -741,12 +638,7 @@ def design_page():
     <li>The house, the shop, and how many people the system has to serve</li>
     <li>What is already in the ground, if this is a replacement</li>
   </ul>
-  <p>From that we recommend a system type: a conventional trench where it fits, pressure distribution with timed dosing where the field needs an even dose, or a raised sand mound where the water table is high or the setbacks are tight. Gold Creek and the Prince George mound are the second and third cases, built because a flat trench was the wrong answer.</p>
-  <h2>What you leave the visit with</h2>
-  <p>A clear recommendation, a layout you can look at, and a firm quote. In British Columbia a new system or a repair that changes the system is filed with the regional health authority under the Sewerage System Regulation — Interior Health in the East Kootenay, Northern Health on projects farther north. We scope the site and build to the filed design, and we keep photos and as-built notes of the work.</p>
-  <p>If you already have an approved design and you need the installation, say so. We can price the build on its own. If you only need someone to look at a failing system, start with <a href="/services/repairs">repairs and diagnostics</a>.</p>
-  <div style="margin-top:22px">{figure("pg-sand-grade-1200", ALT["pg-sand-grade-1200"], "Graded sand bed")}</div>
-  <div style="margin-top:18px">{figure("pd-drain-rock-1200", ALT["pd-drain-rock-1200"], "Drain rock bed")}</div>
+  <p>Conventional field, pressure distribution, or a sand mound. See the <a href="/services/installation">system photos</a>. A repair starts with a <a href="/services/repairs">D-box locate</a>.</p>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
     ("/services/installation", "Installation", "The same crew comes back to build the system."),
@@ -797,47 +689,17 @@ def projects_page():
     )
     return f'''{hero}
 <section class="section"><div class="wrap">
+  <h2 id="utilities">City and municipal utilities</h2>
+  {gallery(UTILITY_SHOTS)}
   <h2 id="pressure-distribution">Pressure distribution timed dosing</h2>
-  <div style="margin-top:16px">{gallery([
-      ("pd-finished-1200", "Finished bed"),
-      ("pd-laterals-1200", "Distribution laterals"),
-      ("pd-drain-rock-1200", "Drain rock bed"),
-      ("pd-sand-grade-1200", "Laser-graded sand"),
-  ])}</div>
-
-  <h2 id="prince-george" style="margin-top:48px">Prince George sand mound</h2>
-  <div style="margin-top:16px">{gallery([
-      ("pg-mound-done-1200", "Finished mound"),
-      ("pg-log-home-1200", "Risers at grade"),
-      ("pg-twin-tanks-1200", "Twin tanks"),
-      ("pg-manifold-1200", "Manifold and laterals"),
-      ("pg-laterals-1200", "Mound laterals"),
-      ("pg-sand-grade-1200", "Graded sand bed"),
-  ])}</div>
-
-  <h2 id="gold-creek" style="margin-top:48px">Gold Creek sand mound</h2>
-  <div style="margin-top:16px">{gallery([
-      ("gc-geotextile-1200", "Geotextile cover"),
-      ("gc-lids-1200", "Tank lids"),
-      ("gc-gravel-1200", "Gravel bed"),
-      ("gc-fence-1200", "Fence-line mound"),
-  ])}</div>
-
-  <h2 id="repairs" style="margin-top:48px">D-box locate &amp; riser upgrade</h2>
-  <div style="margin-top:16px">{gallery([
-      ("repair-roots-1200", "Root intrusion"),
-      ("repair-cracked-pipe-1200", "Cracked 4-inch pipe"),
-      ("repair-wood-box-1200", "Wooden access box"),
-      ("repair-riser-upgrade-1200", "New green riser"),
-      ("repair-new-tank-1200", "Tank replacement"),
-      ("repair-riser-dig-1200", "Opening the riser"),
-      ("repair-grade-1200", "Yard restored"),
-  ])}</div>
-  <div style="margin-top:28px">{cross([
-      ("/services/installation", "Installation", "New fields, pressure systems, and mounds."),
-      ("/services/repairs", "Repairs", "What we look for before we quote a replacement."),
-      ("/services/utilities", "Utilities", "Water, sewer, and storm trenches."),
-  ])}</div>
+  {gallery(PD_SHOTS)}
+  <h2 id="prince-george">Prince George sand mound</h2>
+  <p class="note">High water table and well and waterbody setbacks.</p>
+  {gallery(PG_SHOTS)}
+  <h2 id="gold-creek">Gold Creek sand mound</h2>
+  {gallery(GC_SHOTS)}
+  <h2 id="repairs">D-box locate and riser upgrades</h2>
+  {gallery(REPAIR_SHOTS)}
 </div></section>'''
 
 
@@ -851,8 +713,7 @@ def cranbrook_page():
     return f'''{hero}
 <section class="section"><div class="wrap prose">
   <h2>The ground around Wasa</h2>
-  <p>Clearflow Septic is based in Wasa. Cranbrook and Kimberley are the two cities on either side of us, and a lot of the work is on the acreages and small communities in between: Gold Creek, Ta Ta Creek, Skookumchuck, Fort Steele, and Wardner. Lots near Wasa Lake, the St. Mary, and the Kootenay River often come with a high water table or a well that does not leave room for a long conventional trench. That is where a pressure distribution field or a raised sand mound earns its keep.</p>
-  <p>The Gold Creek sand mound on the <a href="/projects#gold-creek">projects page</a> is one of those: geotextile and inspection ports, tank lids beside the house, and a gravel mound along the fence. It is local work, not a photo from somewhere else.</p>
+  <p>Based in Wasa. Cranbrook, Kimberley, Gold Creek, Ta Ta Creek, Skookumchuck, Fort Steele, and Wardner. We also travel all across British Columbia. See the <a href="/services/installation#gold-creek">Gold Creek sand mound</a>.</p>
   <h2>In town: water, sewer, and storm</h2>
   <p>Cranbrook and Kimberley lots that are on municipal services do not need a septic field. They need a trench. We excavate water lines, sanitary sewer tie-ins, storm connections, and other service trenching for houses and commercial sites, then backfill so the yard or the boulevard can be finished. See <a href="/services/utilities">city and municipal utilities</a>.</p>
   <h2>What we do on this run</h2>
@@ -884,8 +745,7 @@ def fernie_page():
     return f'''{hero}
 <section class="section"><div class="wrap prose">
   <h2>Elk Valley lots</h2>
-  <p>Fernie and Sparwood properties range from in-town lots with water and sewer at the street to acreages with a long driveway and a field that has to work on a slope. Jaffray and Baynes Lake sit in between: rural systems, wells, and enough winter that access has to be planned before the machine is booked. We would rather walk the driveway in the quote than discover the problem on delivery day.</p>
-  <p>In Fernie and Sparwood themselves, <a href="/services/utilities">utility excavation</a> covers water lines, sanitary and storm tie-ins, and other service trenching. Outside the serviced streets, the work is septic: <a href="/services/installation">installation</a>, <a href="/services/repairs">repair and d-box locate</a>, and <a href="/services/real-estate-assessments">assessments</a> when a chalet or an acreage is changing hands.</p>
+  <p>Fernie, Sparwood, Jaffray, and Baynes Lake. In-town lots need <a href="/services/utilities">water and sewer trenches</a>. Acreages need <a href="/services/installation">septic systems</a> or a <a href="/services/repairs">D-box repair</a>.</p>
   <h2>What changes the design here</h2>
   <ul>
     <li>Slope and where the field can sit without concentrating effluent at the low end</li>
@@ -914,8 +774,7 @@ def columbia_page():
     return f'''{hero}
 <section class="section"><div class="wrap prose">
   <h2>Wells, lakes, and setbacks</h2>
-  <p>Invermere, Windermere, Fairmont, Canal Flats, Radium, and Golden share a pattern: a well, a lake or a river, and a building envelope that does not leave a casual trench field. Setbacks decide the system. Where the soil and the distances allow it, we install a conventional field. Where they do not, the honest options are pressure distribution with timed dosing or a raised sand mound. We have built both.</p>
-  <p>Golden and the Columbia reach add highway distance. We still take the work. Say where the property is in the first call and we will tell you if the travel fits the job.</p>
+  <p>Invermere, Radium, Golden, Windermere, Fairmont, and Canal Flats. Wells and water bodies decide the system: conventional field, pressure distribution, or a sand mound.</p>
   <h2>Sales, shops, and town services</h2>
   <p>A lot of Columbia Valley calls start as a sale. <a href="/services/real-estate-assessments">Real estate assessments</a> are written notes, photos, and a repair-or-replace quote while subjects are still open. If the town has water or sewer at the lot — Invermere, Radium, Golden — <a href="/services/utilities">utility excavation</a> covers the service trench. Rural repairs, including distribution box locates and tank replacement, are on the <a href="/services/repairs">repairs page</a>.</p>
   <p>Based in Wasa. We travel all across British Columbia, including the Columbia Valley. WorkSafeBC covered. Fully liability insured. Call <a href="tel:{TEL}">{PHONE}</a>.</p>
