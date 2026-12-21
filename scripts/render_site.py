@@ -12,14 +12,7 @@ SITE = "https://www.clearflowseptic.ca"
 EMAIL = "Clearflowsepticbc@gmail.com"
 PHONE = "778-392-6313"
 TEL = "+17783926313"
-
-GALLERY_ICON = (
-    '<svg class="gicon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" '
-    'stroke="currentColor" stroke-width="2">'
-    '<rect x="3" y="5" width="18" height="14" rx="2"></rect>'
-    '<path d="M3 16l5-4 4 3 3-2 6 5"></path>'
-    '</svg>'
-)
+ASSET_V = "5"
 PHONE_SVG = (
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
     '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/>'
@@ -363,7 +356,7 @@ def shell(path, title, description, main, schemas, preload=False, robots="index,
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/favicon-192.png">
 {preload_tags}{schema_html}
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v={ASSET_V}">
 </head>
 <body>
 {nav(path)}
@@ -384,7 +377,7 @@ def shell(path, title, description, main, schemas, preload=False, robots="index,
   <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
   <button class="lb-next" type="button" aria-label="Next photo">›</button>
 </dialog>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 '''
@@ -503,13 +496,13 @@ def cover(anchor, title, note, shots):
     note_html = f'<p class="note">{esc(note)}</p>' if note else ""
     return (
         f'<article class="cover" id="{anchor}">'
+        f'<h2>{esc(title)}</h2>'
+        f'{note_html}'
         f'<button class="cover-open" type="button" data-title="{esc(title)}" data-slides="{slides_json(shots)}" '
         f'aria-label="Open {esc(title)}, {count_label}">'
         f'{pic(stem, ALT[stem])}'
-        f'<span class="count">{GALLERY_ICON}{count_label}<small>Tap to swipe</small></span>'
+        f'<span class="count">{count_label}</span>'
         f'</button>'
-        f'<h2>{esc(title)}</h2>'
-        f'{note_html}'
         f'</article>'
     )
 
