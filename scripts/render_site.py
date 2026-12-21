@@ -125,6 +125,7 @@ def business():
             "name": "Septic and utility services",
             "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Municipal utility excavation, water lines, and sewer tie-ins", "url": f"{SITE}/services/utilities"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "City waterline installation", "url": f"{SITE}/services/utilities#city-waterline"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Septic installation", "url": f"{SITE}/services/installation"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pressure distribution timed dosing systems", "url": f"{SITE}/services/installation"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sand mound septic systems", "url": f"{SITE}/services/installation"}},
@@ -423,6 +424,8 @@ ALT = {
     "util-sewer-trench-1200": "Deep residential city sewer trench in snow with a Case CX37C mini excavator",
     "util-sewer-cleanout-1200": "Backfilled city sewer hookup with a new white PVC cleanout beside the porch and a Case CX37C grading the yard",
     "util-sewer-grade-1200": "Residential yard graded smooth after a city sewer tie-in",
+    "util-waterline-trench-1200": "Deep city waterline trench excavated to a house foundation in British Columbia",
+    "util-waterline-grade-1200": "Backfilled and graded city waterline beside a house and sidewalk in British Columbia",
     "psm-risers-1200": "Pressurized sand mound tank and pump chamber risers in a trench beside a home in British Columbia",
     "psm-gravel-1200": "Drain rock bed on a raised pressurized sand mound with a Bobcat excavator in British Columbia",
     "psm-geotextile-1200": "Geotextile fabric wrapped over a raised pressurized sand mound in British Columbia",
@@ -432,11 +435,16 @@ ALT = {
 
 
 # Append a ("photo-stem", "Short caption") pair when new utility photos are added.
-UTILITY_SHOTS = [
+SEWER_SHOTS = [
     ("util-sewer-trench-1200", "City sewer trench"),
     ("util-sewer-cleanout-1200", "Sewer cleanout"),
     ("util-sewer-grade-1200", "Yard restored"),
 ]
+WATERLINE_SHOTS = [
+    ("util-waterline-trench-1200", "Waterline trench"),
+    ("util-waterline-grade-1200", "Backfilled & graded"),
+]
+UTILITY_SHOTS = SEWER_SHOTS + WATERLINE_SHOTS
 PD_SHOTS = [
     ("pd-finished-1200", "Finished bed"),
     ("pd-laterals-1200", "Distribution laterals"),
@@ -545,7 +553,7 @@ def home():
       </a>
       <a class="svc" href="/services/utilities">
         <div class="media">{pic("util-sewer-trench-1200", ALT["util-sewer-trench-1200"])}</div>
-        <div class="svc-body"><h3>City utilities</h3><p>City sewer hookups and municipal utility excavation.</p></div>
+        <div class="svc-body"><h3>City utilities</h3><p>City sewer hookups, waterlines, and utility excavation.</p></div>
       </a>
     </div>
   </div>
@@ -589,7 +597,10 @@ def utilities_page():
     <li>Municipal utility trenching</li>
   </ul>
   <p>WorkSafeBC covered. Fully liability insured. Lines are located before we dig.</p>
-  {gallery(UTILITY_SHOTS)}
+  <h2 id="city-sewer">City sewer hookup</h2>
+  {gallery(SEWER_SHOTS)}
+  <h2 id="city-waterline">City waterline</h2>
+  {gallery(WATERLINE_SHOTS)}
 </div></section>'''
 
 
@@ -733,8 +744,10 @@ def projects_page():
     )
     return f'''{hero}
 <section class="section"><div class="wrap">
-  <h2 id="utilities">City and municipal utilities</h2>
-  {gallery(UTILITY_SHOTS)}
+  <h2 id="city-sewer">City sewer hookup</h2>
+  {gallery(SEWER_SHOTS)}
+  <h2 id="city-waterline">City waterline</h2>
+  {gallery(WATERLINE_SHOTS)}
   <h2 id="pressure-distribution">Pressure distribution timed dosing</h2>
   {gallery(PD_SHOTS)}
   <h2 id="prince-george">Prince George sand mound</h2>
