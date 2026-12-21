@@ -34,51 +34,119 @@
 
   var dialog = document.getElementById("lightbox");
   if (dialog) {
+    var stage = dialog.querySelector(".lb-stage");
     var lbImg = dialog.querySelector("img");
-    var lbCap = dialog.querySelector("figcaption");
+    var lbCap = dialog.querySelector(".lb-cap");
+    var lbCount = dialog.querySelector(".lb-count");
+    var lbDots = dialog.querySelector(".lb-dots");
     var items = [];
     var index = 0;
-    function show(i) {
+    var startX = 0;
+    var dragX = 0;
+    var dragging = false;
+
+    function paint(i) {
       if (!items.length) return;
       index = (i + items.length) % items.length;
-      lbImg.src = items[index].src;
-      lbImg.alt = items[index].alt;
-      lbCap.textContent = items[index].cap;
+      var item = items[index];
+      lbImg.src = item.src;
+      lbImg.alt = item.alt || "";
+      lbCap.textContent = item.cap || "";
+      lbCount.textContent = (index + 1) + " / " + items.length;
+      Array.prototype.forEach.call(lbDots.children, function (dot, n) {
+        var on = n === index;
+        dot.classList.toggle("is-on", on);
+        if (on) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
     }
-    document.querySelectorAll(".gallery").forEach(function (gallery) {
-      var tiles = Array.prototype.slice.call(gallery.querySelectorAll(".tile"));
-      tiles.forEach(function (tile, i) {
-        tile.addEventListener("click", function () {
-          items = tiles.map(function (t) {
-            return {
-              src: t.getAttribute("data-src"),
-              alt: t.getAttribute("data-alt") || "",
-              cap: (t.querySelector(".cap") || {}).textContent || ""
-            };
+
+    function openSlides(slides) {
+      items = slides;
+      lbDots.textContent = "";
+      items.forEach(function (_, n) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "lb-dot";
+        dot.setAttribute("aria-label", "Photo " + (n + 1));
+        dot.addEventListener("click", function () { paint(n); });
+        lbDots.appendChild(dot);
+      });
+      lbImg.style.transition = "none";
+      lbImg.style.transform = "";
+      paint(0);
+      dialog.showModal();
+    }
+
+    function slideTo(dir) {
+      var width = stage.clientWidth || 320;
+      lbImg.style.transition = "transform .22s ease";
+      lbImg.style.transform = "translateX(" + (dir < 0 ? width : -width) + "px)";
+      window.setTimeout(function () {
+        lbImg.style.transition = "none";
+        lbImg.style.transform = "translateX(" + (dir < 0 ? -width : width) + "px)";
+        paint(index + (dir < 0 ? -1 : 1));
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            lbImg.style.transition = "transform .22s ease";
+            lbImg.style.transform = "translateX(0)";
           });
-          show(i);
-          dialog.showModal();
         });
+      }, 200);
+    }
+
+    document.querySelectorAll(".cover-open").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var slides = [];
+        try {
+          slides = JSON.parse(button.getAttribute("data-slides") || "[]");
+        } catch (error) {
+          slides = [];
+        }
+        if (!slides.length) return;
+        openSlides(slides);
       });
     });
+
     dialog.querySelector(".lb-close").addEventListener("click", function () { dialog.close(); });
-    dialog.querySelector(".lb-prev").addEventListener("click", function () { show(index - 1); });
-    dialog.querySelector(".lb-next").addEventListener("click", function () { show(index + 1); });
+    dialog.querySelector(".lb-prev").addEventListener("click", function () { slideTo(-1); });
+    dialog.querySelector(".lb-next").addEventListener("click", function () { slideTo(1); });
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) dialog.close();
     });
-    var startX = 0;
-    dialog.addEventListener("touchstart", function (event) {
-      startX = event.changedTouches[0].clientX;
+    dialog.addEventListener("close", function () {
+      dragging = false;
+      lbImg.style.transition = "none";
+      lbImg.style.transform = "";
+    });
+
+    stage.addEventListener("touchstart", function (event) {
+      if (event.touches.length !== 1) return;
+      dragging = true;
+      startX = event.touches[0].clientX;
+      dragX = 0;
+      lbImg.style.transition = "none";
     }, { passive: true });
-    dialog.addEventListener("touchend", function (event) {
-      var dx = event.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+    stage.addEventListener("touchmove", function (event) {
+      if (!dragging) return;
+      dragX = event.touches[0].clientX - startX;
+      lbImg.style.transform = "translateX(" + dragX + "px)";
     }, { passive: true });
+    stage.addEventListener("touchend", function () {
+      if (!dragging) return;
+      dragging = false;
+      if (dragX <= -48) slideTo(1);
+      else if (dragX >= 48) slideTo(-1);
+      else {
+        lbImg.style.transition = "transform .2s ease";
+        lbImg.style.transform = "translateX(0)";
+      }
+    });
+
     document.addEventListener("keydown", function (event) {
       if (!dialog.open) return;
-      if (event.key === "ArrowRight") show(index + 1);
-      if (event.key === "ArrowLeft") show(index - 1);
+      if (event.key === "ArrowRight") slideTo(1);
+      if (event.key === "ArrowLeft") slideTo(-1);
     });
   }
 

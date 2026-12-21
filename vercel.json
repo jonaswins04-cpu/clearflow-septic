@@ -3,6 +3,7 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/installation", "destination": "/services/installation", "permanent": true },
+    { "source": "/services/installations", "destination": "/services/installation", "permanent": true },
     { "source": "/repairs", "destination": "/services/repairs", "permanent": true },
     { "source": "/repairs.html", "destination": "/services/repairs", "permanent": true },
     { "source": "/real-estate-assessments", "destination": "/services/real-estate-assessments", "permanent": true },

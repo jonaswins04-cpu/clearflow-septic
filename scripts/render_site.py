@@ -13,6 +13,13 @@ EMAIL = "Clearflowsepticbc@gmail.com"
 PHONE = "778-392-6313"
 TEL = "+17783926313"
 
+GALLERY_ICON = (
+    '<svg class="gicon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" '
+    'stroke="currentColor" stroke-width="2">'
+    '<rect x="3" y="5" width="18" height="14" rx="2"></rect>'
+    '<path d="M3 16l5-4 4 3 3-2 6 5"></path>'
+    '</svg>'
+)
 PHONE_SVG = (
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
     '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/>'
@@ -114,7 +121,7 @@ def business():
             "Septic system installation",
             "Pressure distribution timed dosing",
             "Sand mound septic systems",
-            "Pressurized sand mound systems",
+            "Gold Creek Pressurized Sand Mound",
             "Septic repair and distribution box locate",
             "Sewer and septic camera inspections",
             "Municipal water and sewer connections",
@@ -129,7 +136,7 @@ def business():
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Septic installation", "url": f"{SITE}/services/installation"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pressure distribution timed dosing systems", "url": f"{SITE}/services/installation"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sand mound septic systems", "url": f"{SITE}/services/installation"}},
-                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pressurized sand mound systems", "url": f"{SITE}/services/installation#pressurized-sand-mound"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gold Creek Pressurized Sand Mound", "url": f"{SITE}/services/installation#gold-creek"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Septic repair and distribution box locate", "url": f"{SITE}/services/repairs"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sewer and septic camera inspections", "url": f"{SITE}/services/inspections"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Septic site evaluation", "url": f"{SITE}/services/site-evaluation-design"}},
@@ -365,14 +372,14 @@ def shell(path, title, description, main, schemas, preload=False, robots="index,
 {contact_block()}
 </main>
 {footer()}
-<dialog id="lightbox" class="lightbox" aria-label="Photo">
+<dialog id="lightbox" class="lightbox" aria-label="Photo gallery">
   <button class="lb-close" type="button">Close</button>
   <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
   <button class="lb-next" type="button" aria-label="Next photo">›</button>
-  <figure>
-    <img alt="" width="1200" height="900">
-    <figcaption></figcaption>
-  </figure>
+  <div class="lb-stage"><img alt="" width="1200" height="900"></div>
+  <p class="lb-cap"></p>
+  <p class="lb-count" aria-live="polite"></p>
+  <div class="lb-dots"></div>
 </dialog>
 <script src="/js/site.js" defer></script>
 </body>
@@ -410,10 +417,10 @@ ALT = {
     "pg-manifold-1200": "Pressurized manifold with ball valves and dual laterals over gravel on a Prince George sand mound, Wacker Neuson loader nearby",
     "pg-laterals-1200": "Long view down raised sand mound laterals with a Hyundai excavator and skid steer",
     "pg-sand-grade-1200": "String-lined, laser-graded flat top of a sand bed with a grade rod and six-foot level",
-    "gc-geotextile-1200": "Geotextile fabric and inspection ports covering a raised sand mound in Gold Creek, Bobcat excavator beside the bed",
-    "gc-lids-1200": "Three concrete septic tank access lids installed beside a home in Gold Creek",
-    "gc-gravel-1200": "Gravel bed on the Gold Creek sand mound with a rotary laser, grade rod, rake, and Bobcat excavator",
-    "gc-fence-1200": "Long gravel mound along a fence line in Gold Creek, Bobcat excavator at the far end",
+    "gc-geotextile-1200": "Geotextile fabric and inspection ports on the Gold Creek pressurized sand mound, Bobcat excavator beside the bed",
+    "gc-lids-1200": "Tank and pump chamber risers beside a home on the Gold Creek pressurized sand mound",
+    "gc-gravel-1200": "Drain rock bed on the Gold Creek pressurized sand mound with a rotary laser and Bobcat excavator",
+    "gc-fence-1200": "Gold Creek pressurized sand mound along a fence line, Bobcat excavator at the far end",
     "repair-riser-dig-1200": "Wasa Lake D-box repair: mini excavator beside a green septic riser lid and access cover",
     "repair-roots-1200": "Wasa Lake D-box repair: tree roots packed through a concrete septic chamber",
     "repair-wood-box-1200": "Exposed septic access chamber with a wooden riser frame and concrete lid",
@@ -426,9 +433,6 @@ ALT = {
     "util-sewer-grade-1200": "Residential yard graded smooth after a city sewer tie-in",
     "util-waterline-trench-1200": "Deep city waterline trench excavated to a house foundation in British Columbia",
     "util-waterline-grade-1200": "Backfilled and graded city waterline beside a house and sidewalk in British Columbia",
-    "psm-risers-1200": "Pressurized sand mound tank and pump chamber risers in a trench beside a home in British Columbia",
-    "psm-gravel-1200": "Drain rock bed on a raised pressurized sand mound with a Bobcat excavator in British Columbia",
-    "psm-geotextile-1200": "Geotextile fabric wrapped over a raised pressurized sand mound in British Columbia",
     "inspect-camera-1200": "Sewer inspection camera and pipe locator beside an open septic access hatch at a British Columbia lakefront property",
     "inspect-monitor-1200": "Sewer camera monitor showing the inside of a septic pipe in British Columbia",
 }
@@ -465,11 +469,6 @@ GC_SHOTS = [
     ("gc-gravel-1200", "Gravel bed"),
     ("gc-fence-1200", "Fence-line mound"),
 ]
-PSM_SHOTS = [
-    ("psm-risers-1200", "Tank & chamber install"),
-    ("psm-gravel-1200", "Mound gravel bed"),
-    ("psm-geotextile-1200", "Geotextile fabric wrap"),
-]
 INSPECT_SHOTS = [
     ("inspect-camera-1200", "Camera & pipe locator"),
     ("inspect-monitor-1200", "Inside-pipe camera view"),
@@ -480,26 +479,40 @@ WASA_LAKE_SHOTS = [
     ("repair-cracked-pipe-1200", "Cracked 4-inch pipe"),
 ]
 REPAIR_SHOTS = [
-    ("repair-wood-box-1200", "Wooden access box"),
     ("repair-riser-upgrade-1200", "Green poly riser"),
+    ("repair-wood-box-1200", "Wooden access box"),
     ("repair-grade-1200", "Yard restored"),
 ]
 
 
-def gallery(stems_caps):
-    tiles = []
-    for stem, cap in stems_caps:
-        alt = ALT[stem]
-        tiles.append(
-            f'<button class="tile" type="button" data-src="/photos/{stem}.jpg" data-alt="{esc(alt)}">'
-            f'{pic(stem, alt)}<span class="cap">{esc(cap)}</span></button>'
-        )
-    return '<div class="gallery">' + "\n".join(tiles) + "</div>"
+def slides_json(shots):
+    payload = [
+        {"src": f"/photos/{stem}.jpg", "alt": ALT[stem], "cap": cap}
+        for stem, cap in shots
+    ]
+    return esc(json.dumps(payload))
 
 
-def job_block(anchor, title, note, shots):
-    note_html = f'<p class="note">{note}</p>' if note else ""
-    return f'<section class="job" id="{anchor}"><div class="wrap"><h2>{title}</h2>{note_html}{gallery(shots)}</div></section>'
+def cover(anchor, title, note, shots):
+    stem, _cap = shots[0]
+    count = len(shots)
+    count_label = "1 photo" if count == 1 else f"{count} photos"
+    note_html = f'<p class="note">{esc(note)}</p>' if note else ""
+    return (
+        f'<article class="cover" id="{anchor}">'
+        f'<button class="cover-open" type="button" data-slides="{slides_json(shots)}" '
+        f'aria-label="Open {esc(title)}, {count_label}">'
+        f'{pic(stem, ALT[stem])}'
+        f'<span class="count">{GALLERY_ICON}{count_label}<small>Tap to swipe</small></span>'
+        f'</button>'
+        f'<h2>{esc(title)}</h2>'
+        f'{note_html}'
+        f'</article>'
+    )
+
+
+def cover_grid(projects):
+    return '<div class="cover-grid">' + "".join(cover(*item) for item in projects) + "</div>"
 
 
 def home():
@@ -597,10 +610,10 @@ def utilities_page():
     <li>Municipal utility trenching</li>
   </ul>
   <p>WorkSafeBC covered. Fully liability insured. Lines are located before we dig.</p>
-  <h2 id="city-sewer">City sewer hookup</h2>
-  {gallery(SEWER_SHOTS)}
-  <h2 id="city-waterline">City waterline</h2>
-  {gallery(WATERLINE_SHOTS)}
+  {cover_grid([
+    ("city-sewer", "City Sewer Hookup", "", SEWER_SHOTS),
+    ("city-waterline", "City Waterline", "", WATERLINE_SHOTS),
+  ])}
 </div></section>'''
 
 
@@ -613,17 +626,11 @@ def installation_page():
     )
     return f'''{hero}
 <section class="section"><div class="wrap">
-  <h2 id="pressure-distribution">Pressure distribution timed dosing</h2>
-  <p class="note">Effluent is dosed evenly across the field.</p>
-  {gallery(PD_SHOTS)}
-  <h2 id="prince-george">Prince George sand mound</h2>
-  <p class="note">High water table and well and waterbody setbacks.</p>
-  {gallery(PG_SHOTS)}
-  <h2 id="gold-creek">Gold Creek sand mound</h2>
-  <p class="note">Raised mound for a tight East Kootenay lot.</p>
-  {gallery(GC_SHOTS)}
-  <h2 id="pressurized-sand-mound">Pressurized sand mound</h2>
-  {gallery(PSM_SHOTS)}
+  {cover_grid([
+    ("pressure-distribution", "Pressure Distribution Timed Dosing", "Effluent is dosed evenly across the field.", PD_SHOTS),
+    ("prince-george", "Prince George Sand Mound", "High water table and well and waterbody setbacks.", PG_SHOTS),
+    ("gold-creek", "Gold Creek Pressurized Sand Mound", "", GC_SHOTS),
+  ])}
 </div></section>'''
 
 
@@ -647,10 +654,10 @@ def repairs_page():
     <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
     <a class="btn btn-line" href="#contact">Request a diagnostic locate</a>
   </div>
-  <h2>Wasa Lake D-Box Repair</h2>
-  {gallery(WASA_LAKE_SHOTS)}
-  <h2>Riser upgrades</h2>
-  {gallery(REPAIR_SHOTS)}
+  {cover_grid([
+    ("wasa-lake", "Wasa Lake D-Box Repair", "", WASA_LAKE_SHOTS),
+    ("riser-upgrades", "Riser Upgrades", "", REPAIR_SHOTS),
+  ])}
   <p class="note"><a href="/services/inspections">Sewer camera inspections</a> when the line needs to be seen before anyone digs. If the field will not take effluent with the box open, we say so.</p>
 </div></section>'''
 
@@ -670,8 +677,9 @@ def inspections_page():
     <li>Pipe locating</li>
     <li>Backup diagnosis</li>
   </ul>
-  <h2 id="sewer-inspections">Sewer and septic inspections</h2>
-  {gallery(INSPECT_SHOTS)}
+  {cover_grid([
+    ("sewer-inspections", "Sewer & Septic Camera Inspections", "Camera and pipe locator.", INSPECT_SHOTS),
+  ])}
   <p class="note"><a href="/services/repairs">D-box repairs</a> if the camera shows a restriction.</p>
 </div></section>'''
 
@@ -744,25 +752,16 @@ def projects_page():
     )
     return f'''{hero}
 <section class="section"><div class="wrap">
-  <h2 id="city-sewer">City sewer hookup</h2>
-  {gallery(SEWER_SHOTS)}
-  <h2 id="city-waterline">City waterline</h2>
-  {gallery(WATERLINE_SHOTS)}
-  <h2 id="pressure-distribution">Pressure distribution timed dosing</h2>
-  {gallery(PD_SHOTS)}
-  <h2 id="prince-george">Prince George sand mound</h2>
-  <p class="note">High water table and well and waterbody setbacks.</p>
-  {gallery(PG_SHOTS)}
-  <h2 id="gold-creek">Gold Creek sand mound</h2>
-  {gallery(GC_SHOTS)}
-  <h2 id="pressurized-sand-mound">Pressurized sand mound</h2>
-  {gallery(PSM_SHOTS)}
-  <h2 id="inspections">Sewer and septic inspections</h2>
-  {gallery(INSPECT_SHOTS)}
-  <h2 id="repairs">Wasa Lake D-Box Repair</h2>
-  {gallery(WASA_LAKE_SHOTS)}
-  <h2>Riser upgrades</h2>
-  {gallery(REPAIR_SHOTS)}
+  {cover_grid([
+    ("city-sewer", "City Sewer Hookup", "", SEWER_SHOTS),
+    ("city-waterline", "City Waterline", "", WATERLINE_SHOTS),
+    ("pressure-distribution", "Pressure Distribution Timed Dosing", "", PD_SHOTS),
+    ("prince-george", "Prince George Sand Mound", "High water table and well and waterbody setbacks.", PG_SHOTS),
+    ("gold-creek", "Gold Creek Pressurized Sand Mound", "", GC_SHOTS),
+    ("sewer-inspections", "Sewer & Septic Camera Inspections", "", INSPECT_SHOTS),
+    ("wasa-lake", "Wasa Lake D-Box Repair", "", WASA_LAKE_SHOTS),
+    ("riser-upgrades", "Riser Upgrades", "", REPAIR_SHOTS),
+  ])}
 </div></section>'''
 
 
@@ -776,7 +775,7 @@ def cranbrook_page():
     return f'''{hero}
 <section class="section"><div class="wrap prose">
   <h2>The ground around Wasa</h2>
-  <p>Based in Wasa. Cranbrook, Kimberley, Gold Creek, Ta Ta Creek, Skookumchuck, Fort Steele, and Wardner. We also travel all across British Columbia. See the <a href="/services/installation#gold-creek">Gold Creek sand mound</a>.</p>
+  <p>Based in Wasa. Cranbrook, Kimberley, Gold Creek, Ta Ta Creek, Skookumchuck, Fort Steele, and Wardner. We also travel all across British Columbia. See the <a href="/services/installation#gold-creek">Gold Creek Pressurized Sand Mound</a>.</p>
   <h2>In town: water, sewer, and storm</h2>
   <p>Cranbrook and Kimberley lots that are on municipal services do not need a septic field. They need a trench. We excavate water lines, sanitary sewer tie-ins, storm connections, and other service trenching for houses and commercial sites, then backfill so the yard or the boulevard can be finished. See <a href="/services/utilities">city and municipal utilities</a>.</p>
   <h2>What we do on this run</h2>
