@@ -162,7 +162,7 @@ def crumbs_schema(items):
 NAV_SERVICES = [
     ("/services/utilities", "City & municipal utilities", "Water, sewer, and storm tie-ins"),
     ("/services/installation", "Septic installation", "Conventional, pressure, sand mounds"),
-    ("/services/repairs", "Repairs & diagnostics", "D-box locate, roots, tank replacement"),
+    ("/services/repairs", "Repairs & D-box locate", "Backups are often not a new field"),
     ("/services/site-evaluation-design", "Site evaluation & design", "Soils, setbacks, and system type"),
     ("/services/real-estate-assessments", "Real estate assessments", "Written notes before subject removal"),
 ]
@@ -366,7 +366,7 @@ def shell(path, title, description, main, schemas, preload=False, robots="index,
 '''
 
 
-def page_hero(crumbs, kicker, title, lede):
+def page_hero(crumbs, kicker, title, lede, quote_label="Request a quote"):
     crumb_html = ' / '.join(
         f'<a href="{href}">{esc(label)}</a>' if href else esc(label) for label, href in crumbs
     )
@@ -375,7 +375,7 @@ def page_hero(crumbs, kicker, title, lede):
     <p class="kicker">{esc(kicker)}</p>
     <h1>{title}</h1>
     <p class="lede">{lede}</p>
-    <div class="cta-row"><a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a><a class="btn btn-ghost" href="#contact">Request a quote</a></div>
+    <div class="cta-row"><a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a><a class="btn btn-ghost" href="#contact">{esc(quote_label)}</a></div>
   </div></div>'''
 
 
@@ -451,6 +451,24 @@ def home():
       <li>Fully liability insured</li>
       <li>Owner on every job</li>
     </ul>
+    <p class="hero-note"><a href="/services/repairs">Sewage backup? It may be the D-box, not a new system.</a></p>
+  </div>
+</section>
+<section class="backup-band" aria-label="Septic backup diagnostic">
+  <div class="wrap backup-grid">
+    <div>
+      <p class="kicker">Before you price a new field</p>
+      <h2>A backup does not automatically mean a new septic system.</h2>
+      <p class="lede">Slow drains and sewage backing into the house are often a buried, clogged, root-choked, or shifted distribution box. We locate the D-box and repair the part that failed — often saving the existing field, and tens of thousands of dollars compared with a full replacement.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
+        <a class="btn btn-line" href="/services/repairs">See the D-box repair</a>
+      </div>
+    </div>
+    <a class="backup-photo" href="/services/repairs">
+      {pic("repair-riser-upgrade-1200", ALT["repair-riser-upgrade-1200"])}
+      <span class="cap">Rotted wooden access box beside the green riser that replaces it.</span>
+    </a>
   </div>
 </section>
 <div class="creds">
@@ -490,9 +508,9 @@ def home():
       <a class="svc" href="/services/repairs">
         <div class="media">{pic("repair-roots-1200", ALT["repair-roots-1200"])}</div>
         <div class="svc-body">
-          <h3>Repairs, diagnostics &amp; d-box locate</h3>
-          <p>Distribution box locate and repair, root intrusion, cracked pipe, riser and lid upgrades, and full tank replacement.</p>
-          <span class="more">See the repair work →</span>
+          <h3>Repairs, diagnostics &amp; D-box locate</h3>
+          <p>A backup is often a buried, clogged, or root-choked distribution box — not a dead field. We locate it before anyone prices a new system.</p>
+          <span class="more">D-box locate, before a replacement →</span>
         </div>
       </a>
       <a class="svc" href="/services/site-evaluation-design">
@@ -672,39 +690,80 @@ def installation_page():
 def repairs_page():
     hero = page_hero(
         [("Home", "/"), ("Services", "/#services"), ("Repairs", "")],
-        "Repairs & diagnostics",
-        "Find the failure, then fix the part that failed",
-        "Distribution boxes, roots, broken pipe, rotten risers, and tanks that have to come out. We locate it before we quote a whole new field.",
+        "Septic repairs & D-box locate",
+        "A septic backup does not automatically mean a new system",
+        "Very often, a sudden or recurring backup is a buried, clogged, root-choked, or shifted distribution box restricting flow out to the field. Locate that box before you pay for a replacement.",
+        quote_label="Request a diagnostic locate",
     )
-    gallery_html = gallery([
-        ("repair-roots-1200", "Roots clogging a concrete septic chamber"),
+    story = gallery([
+        ("repair-roots-1200", "Roots packed into the chamber — the flow never reached the field"),
         ("repair-cracked-pipe-1200", "Cracked 4-inch PVC with roots through the break"),
-        ("repair-wood-box-1200", "Wooden riser frame and concrete lid, uncovered"),
-        ("repair-riser-upgrade-1200", "Rotted wood box beside a new green poly riser"),
-        ("repair-new-tank-1200", "New poly tank plumbed with green risers"),
-        ("repair-riser-dig-1200", "Excavator opened up beside an existing green riser"),
-        ("repair-grade-1200", "Yard graded back after the repair"),
-        ("gc-lids-1200", "Tank lids brought to grade beside a house"),
+        ("repair-wood-box-1200", "Buried wooden access box and concrete lid, uncovered"),
+        ("repair-riser-upgrade-1200", "Rotted wood box beside a new watertight green poly riser"),
+        ("repair-riser-dig-1200", "The locate: excavator opened beside the existing riser"),
+        ("repair-grade-1200", "Yard graded back after the targeted repair"),
     ])
     return f'''{hero}
 <section class="section"><div class="wrap">
-  <div class="prose">
-    <h2>Diagnostics before a new field</h2>
-    <p>A wet spot or a slow drain is not automatically a replacement. We open the tank and go looking for the distribution box, the runs, and the pipe between them. A lot of “failed fields” are a buried d-box full of roots, a cracked four-inch line, or a lid and riser that were never brought to grade so nobody has serviced the tank in years.</p>
-    <h2>Distribution box locate and repair</h2>
-    <p>Older boxes sit unmarked, sometimes under a lawn, a driveway edge, or a rotten wooden crib. We find the box, open it, and see whether the outlets are taking water or whether roots have packed the chamber solid. If the box and the first few feet of pipe are the problem, that is the repair — not a new field.</p>
-    <h2>Roots and broken pipe</h2>
-    <p>Poplars and other thirsty trees will find a joint. We have pulled mats of roots out of concrete chambers and replaced cracked PVC where the roots had split the pipe. Clearing the roots without replacing the broken section just books the next backup.</p>
-    <h2>Risers, lids, and tank replacement</h2>
-    <p>A wooden access box at lawn level rots, shifts, and becomes a place to lose a lid. We replace those with poly risers and lids that sit flush and can actually be opened at the next pump-out. When the tank itself is done — cracked, undersized, or no longer safe to dig around — we set a new tank, plumb the inlet and outlet, and fit risers before the excavation is backfilled.</p>
-    <p>After the pipe is in, the yard gets graded back. You should be able to use the lawn, and you should be able to find the lids.</p>
-    <p class="callout">Sewage backing into the house is a call-now problem. Slow drains, odour at the tank, or a pump alarm can usually wait for a booked diagnostic — but do not wait a season.</p>
+  <div class="prose" style="max-width:760px">
+    <p>The tank fills. The lowest drain gurgles. Then sewage shows up in the tub or on the floor, and the first quote you hear is for a brand-new field. Stop there. Between the tank and the disposal field sits a distribution box. If that box is buried, shifted, or packed solid, effluent cannot leave it. The field downstream can still be perfectly able to take water. You are backing up because of a restriction, not because the whole system is dead.</p>
+    <p>That repair — clearing or replacing the D-box, fixing a cracked 4-inch line, and leaving a riser you can actually find — often saves the existing field. Compared with a full system replacement, it often saves the homeowner tens of thousands of dollars. We only price a new field when the locate shows the field itself will not take water.</p>
   </div>
-  <div style="margin-top:28px">{gallery_html}</div>
+  <div class="cta-panel">
+    <h2>Book a diagnostic locate before a replacement.</h2>
+    <p class="lede">Call or send the property address. If sewage is in the house right now, call.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
+      <a class="btn btn-line" href="#contact">Request a diagnostic locate</a>
+    </div>
+  </div>
+
+  <h2 style="margin-top:48px">How we find the restriction</h2>
+  <p class="lede">The job is to name the part that failed. Three places account for most of these backups.</p>
+  <ol class="steps">
+    <li><b>1</b><div><strong>Locate the buried D-box.</strong><p>Older boxes have no marker. They sit under lawn, a driveway edge, or a rotten wooden crib. We trace from the tank outlet, probe, and open the ground until the box is in daylight.</p></div></li>
+    <li><b>2</b><div><strong>See where the flow actually stops.</strong><p>At the D-box itself — clogged, shifted, or with outlets that no longer take water. At the tank’s inlet or outlet baffle, if that is what is holding sewage in the house. Or in the 4-inch line between them, cracked and full of roots.</p></div></li>
+    <li><b>3</b><div><strong>Repair that part, and leave it serviceable.</strong><p>Clear the roots and debris, replace the box if it is finished, replace the cracked PVC, and set a watertight green poly riser to grade. The next pump-out or inspection should not start with a treasure hunt.</p></div></li>
+  </ol>
+
+  <h2 id="signs" style="margin-top:48px">Signs it might be a clogged D-box or pipe, not a dead field</h2>
+  <p class="lede">None of these prove the field is fine. Together they are a reason to locate the box before you demolish the system.</p>
+  <div class="sign-grid">
+    <article class="sign"><h3>It comes and goes</h3><p>The house backs up, then drains again after the tank is pumped or after a few quiet days. A dead field usually stays wet. A clogged box refills and overflows on a cycle.</p></article>
+    <article class="sign"><h3>The lowest fixture goes first</h3><p>A tub, shower, or basement drain gurgles or holds sewage while the rest of the house is only slow. The restriction is downstream of the fixtures and upstream of the field.</p></article>
+    <article class="sign"><h3>Pumping “fixed” it, briefly</h3><p>The truck left, the drains worked, and the backup returned in weeks or months. The tank had room again. The outlet path did not.</p></article>
+    <article class="sign"><h3>The whole field is not soaked</h3><p>A wet spot near the tank, the old wooden box, or the first few feet of pipe — and ordinary grass over the rest of the bed. Water is not reaching the field.</p></article>
+    <article class="sign"><h3>Trees, or a lid nobody can find</h3><p>Poplars and other thirsty roots follow the joints. A buried lid or a rotten wooden access box means the D-box has not been opened in years.</p></article>
+    <article class="sign"><h3>Guests, laundry day, or a big rain</h3><p>The system handles a normal day and fails when the dose spikes. A partial blockage at the box or in a cracked line shows up exactly then.</p></article>
+  </div>
+  <p class="callout" style="max-width:760px">The other answer is still possible. Sewage standing across the whole field, a bed that has been soggy for years, or soil that will not take water even with the box wide open means the field is the problem. We will say that. We will not sell a pipe repair that cannot hold.</p>
+
+  <h2 style="margin-top:48px">What the locate looks like</h2>
+  <p class="lede">Roots in the chamber, a split 4-inch line, the old wooden box, the green riser that replaces it, and the yard put back.</p>
+  <div style="margin-top:16px">{story}</div>
+  <aside class="diag-note">
+    <h2>What a clogged D-box is actually doing</h2>
+    <p>Effluent is supposed to leave the tank, enter the distribution box, and split to the field. When the box is packed with roots, wipes, or sludge — or the box has shifted so the outlets no longer sit on grade — sewage stops there and comes back into the house. The field past that point can still be sound. We open it, photograph the restriction, and show you the picture before we recommend a repair or a replacement. The worst interiors stay in the job file. The root mat, the cracked pipe, and the riser upgrade are the parts that explain the fix.</p>
+  </aside>
+
+  <div class="prose" style="max-width:760px">
+    <h2>When the tank is the part that failed</h2>
+    <p>Some locates end at the tank: a cracked shell, a baffle that has dropped, or a buried lid so the tank was never pumped. That is still not automatically a new field. A new tank, new inlet and outlet piping, and risers to grade put the house back in service while the field stays. If both the tank and the field are finished, that is a replacement, and we price it as one.</p>
+  </div>
+  <div style="margin-top:16px">{figure("repair-new-tank-1200", ALT["repair-new-tank-1200"], "New poly tank in a clean excavation, with green risers and PVC inlet and outlet — the repair when the tank, not the field, is finished.")}</div>
+
+  <div class="cta-panel">
+    <h2>Call before you pay for a full replacement.</h2>
+    <p class="lede">778-392-6313. Tell us the town, whether sewage is in the house, and whether anyone has already pumped the tank. We will book a diagnostic locate.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
+      <a class="btn btn-line" href="#contact">Request a diagnostic locate</a>
+    </div>
+  </div>
   <div style="margin-top:28px">{cross([
-    ("/services/installation", "When it is a replacement", "A new field or mound if the repair will not hold."),
-    ("/services/real-estate-assessments", "Selling the property", "Written notes if a buyer’s subjects are running."),
-    ("/projects#repairs", "Repair photos", "Roots, pipe, risers, and the new tank."),
+    ("/services/installation", "When it really is a new field", "Pressure systems and sand mounds if the locate says the field is done."),
+    ("/projects#repairs", "More repair photos", "The same jobs, in the project gallery."),
+    ("/services/real-estate-assessments", "Selling with a known backup", "Written notes while subjects are still open."),
 ])}</div>
 </div></section>'''
 
@@ -941,7 +1000,7 @@ FAQS = [
     ),
     (
         "Do you locate distribution boxes and clear roots?",
-        "Yes. We find buried distribution boxes, open them, and repair or replace the box and the broken pipe. Tree roots in a concrete chamber or through a cracked four-inch line are a regular call. If the field itself is done, we will say so instead of selling a pipe repair that will not hold.",
+        "Yes. A backup is often a buried, clogged, root-choked, or shifted distribution box, not a dead field. We locate the box and check whether the restriction is there, at a tank baffle, or in a cracked four-inch line. The repair can be a cleaning, a new box, new pipe, and a watertight riser so it can be serviced later. That often saves the existing field and is tens of thousands of dollars less than a full replacement. If the field itself is finished, we say so.",
     ),
     (
         "Do you install sand mounds and pressure distribution systems?",
@@ -1067,10 +1126,10 @@ def main():
     add(
         "/services/repairs",
         "services/repairs.html",
-        "Septic Repairs, D-Box Locate & Tank Replacement | Clearflow Septic",
-        "Distribution box locate and repair, root intrusion, cracked pipe, riser upgrades, and septic tank replacement in the East Kootenay. Call 778-392-6313.",
+        "Septic Backup? It May Be the D-Box, Not a New System | Clearflow Septic",
+        "Slow drains and sewage backups are often a buried, clogged, or root-choked distribution box. Clearflow locates the D-box and repairs the pipe or riser before a full replacement. Call 778-392-6313.",
         repairs_page(),
-        [service_schema("Septic repairs and diagnostics", "Distribution box locate and repair, root clearing, pipe replacement, riser upgrades, and tank replacement.", "/services/repairs"),
+        [service_schema("Septic repairs and distribution box locate", "Diagnostic locate of buried distribution boxes. Targeted repair of clogged, root-choked, or shifted D-boxes, tank baffles, and cracked 4-inch lines, often instead of a full system replacement.", "/services/repairs"),
          crumbs_schema([("Home", "/"), ("Septic repairs", "/services/repairs")])],
     )
     add(

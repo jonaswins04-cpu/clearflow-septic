@@ -10,6 +10,7 @@ ROOT = Path("/workspace")
 REDIRECTS = {
     "/installation": "/services/installation",
     "/repairs": "/services/repairs",
+    "/repairs.html": "/services/repairs",
     "/real-estate-assessments": "/services/real-estate-assessments",
     "/site-evaluation-design": "/services/site-evaluation-design",
     "/cranbrook-septic": "/locations/cranbrook-septic",

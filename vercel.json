@@ -4,6 +4,7 @@
   "redirects": [
     { "source": "/installation", "destination": "/services/installation", "permanent": true },
     { "source": "/repairs", "destination": "/services/repairs", "permanent": true },
+    { "source": "/repairs.html", "destination": "/services/repairs", "permanent": true },
     { "source": "/real-estate-assessments", "destination": "/services/real-estate-assessments", "permanent": true },
     { "source": "/site-evaluation-design", "destination": "/services/site-evaluation-design", "permanent": true },
     { "source": "/cranbrook-septic", "destination": "/locations/cranbrook-septic", "permanent": true },
