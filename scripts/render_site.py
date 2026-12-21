@@ -425,17 +425,17 @@ ALT = {
     "repair-grade-1200": "Residential yard backfilled and graded after a septic repair, equipment still on site",
     "repair-riser-upgrade-1200": "Rotted wooden septic access box beside a new green poly riser ready to replace it",
     "repair-new-tank-1200": "New ribbed poly septic tank in a clean excavation, fitted with green risers and PVC inlet and outlet piping",
+    "util-sewer-trench-1200": "Deep residential city sewer trench in snow with a Case CX37C mini excavator",
+    "util-sewer-cleanout-1200": "Backfilled city sewer hookup with a new white PVC cleanout beside the porch and a Case CX37C grading the yard",
+    "util-sewer-grade-1200": "Residential yard graded smooth after a city sewer tie-in",
 }
 
 
 # Append a ("photo-stem", "Short caption") pair when new utility photos are added.
 UTILITY_SHOTS = [
-    ("pd-sand-grade-1200", "Excavator and laser"),
-    ("pd-drain-rock-1200", "Open excavation"),
-    ("repair-riser-dig-1200", "Yard excavation"),
-    ("pg-laterals-1200", "Trench line"),
-    ("pg-manifold-1200", "Track loader"),
-    ("gc-geotextile-1200", "Equipment on the bed"),
+    ("util-sewer-trench-1200", "City sewer trench"),
+    ("util-sewer-cleanout-1200", "Sewer cleanout"),
+    ("util-sewer-grade-1200", "Yard restored"),
 ]
 PD_SHOTS = [
     ("pd-finished-1200", "Finished bed"),
