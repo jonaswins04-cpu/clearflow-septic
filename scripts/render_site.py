@@ -114,7 +114,9 @@ def business():
             "Septic system installation",
             "Pressure distribution timed dosing",
             "Sand mound septic systems",
+            "Pressurized sand mound systems",
             "Septic repair and distribution box locate",
+            "Sewer and septic camera inspections",
             "Municipal water and sewer connections",
             "Utility excavation",
         ],
@@ -126,7 +128,9 @@ def business():
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Septic installation", "url": f"{SITE}/services/installation"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pressure distribution timed dosing systems", "url": f"{SITE}/services/installation"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sand mound septic systems", "url": f"{SITE}/services/installation"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pressurized sand mound systems", "url": f"{SITE}/services/installation#pressurized-sand-mound"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Septic repair and distribution box locate", "url": f"{SITE}/services/repairs"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sewer and septic camera inspections", "url": f"{SITE}/services/inspections"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Septic site evaluation", "url": f"{SITE}/services/site-evaluation-design"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Real estate septic assessments", "url": f"{SITE}/services/real-estate-assessments"}},
             ],
@@ -169,12 +173,15 @@ def crumbs_schema(items):
     }
 
 
-NAV_SERVICES = [
-    ("/services/utilities", "City & municipal utilities", "Water, sewer, and storm tie-ins"),
-    ("/services/installation", "Septic installation", "Conventional, pressure, sand mounds"),
-    ("/services/repairs", "Repairs & D-box locate", "Backups are often not a new field"),
-    ("/services/site-evaluation-design", "Site evaluation & design", "Soils, setbacks, and system type"),
-    ("/services/real-estate-assessments", "Real estate assessments", "Written notes before subject removal"),
+NAV_MAIN = [
+    ("/services/installation", "Septic systems"),
+    ("/services/repairs", "Septic repairs"),
+    ("/services/inspections", "Inspections"),
+    ("/services/utilities", "City utilities"),
+]
+NAV_SERVICES = NAV_MAIN + [
+    ("/services/site-evaluation-design", "Site evaluation"),
+    ("/services/real-estate-assessments", "Real estate assessments"),
 ]
 NAV_AREAS = [
     ("/locations/cranbrook-septic", "Cranbrook, Kimberley & Wasa", "Gold Creek, Fort Steele, Wardner"),
@@ -189,27 +196,15 @@ def nav(current):
         inner = esc(label) if not desc else f'{esc(label)}<small>{esc(desc)}</small>'
         return f'<a href="{href}"{current_attr}>{inner}</a>'
 
-    services = "\n".join(link(href, label, desc) for href, label, desc in NAV_SERVICES)
-    areas = "\n".join(link(href, label, desc) for href, label, desc in NAV_AREAS)
-    projects_attr = ' aria-current="page"' if current == "/projects" else ""
-    faq_attr = ' aria-current="page"' if current == "/faq" else ""
+    main_links = "\n".join(link(href, label) for href, label in NAV_MAIN)
     return f'''<header>
   <a class="skip" href="#main">Skip to content</a>
   <nav class="nav wrap" aria-label="Main">
     <a class="brand" href="/"><img src="/brand/clearflow-logo.svg" alt="Clearflow Septic" width="158" height="45"></a>
     <div id="nav-menu" class="nav-menu">
       <a class="menu-call" href="tel:{TEL}">Call {PHONE}</a>
-      <div class="nav-drop">
-        <button class="nav-drop-btn" type="button" aria-expanded="false">Services</button>
-        <div class="nav-drop-menu">{services}</div>
-      </div>
-      <a href="/projects"{projects_attr}>Projects</a>
-      <div class="nav-drop">
-        <button class="nav-drop-btn" type="button" aria-expanded="false">Service area</button>
-        <div class="nav-drop-menu">{areas}</div>
-      </div>
-      <a href="/faq"{faq_attr}>FAQ</a>
-      <a class="btn btn-primary nav-quote" href="#contact">Request a quote</a>
+      {main_links}
+      <a class="btn btn-primary nav-quote" href="#contact">Get a quote</a>
     </div>
     <div class="nav-tools">
       <a class="nav-phone" href="tel:{TEL}">{PHONE_SVG}<span>{PHONE}</span></a>
@@ -220,7 +215,7 @@ def nav(current):
 
 
 def footer():
-    services = "\n".join(f'<li><a href="{href}">{esc(label)}</a></li>' for href, label, _ in NAV_SERVICES)
+    services = "\n".join(f'<li><a href="{href}">{esc(label)}</a></li>' for href, label in NAV_SERVICES)
     areas = "\n".join(f'<li><a href="{href}">{esc(label)}</a></li>' for href, label, _ in NAV_AREAS)
     return f'''<footer>
   <div class="wrap foot">
@@ -428,6 +423,11 @@ ALT = {
     "util-sewer-trench-1200": "Deep residential city sewer trench in snow with a Case CX37C mini excavator",
     "util-sewer-cleanout-1200": "Backfilled city sewer hookup with a new white PVC cleanout beside the porch and a Case CX37C grading the yard",
     "util-sewer-grade-1200": "Residential yard graded smooth after a city sewer tie-in",
+    "psm-risers-1200": "Pressurized sand mound tank and pump chamber risers in a trench beside a home in British Columbia",
+    "psm-gravel-1200": "Drain rock bed on a raised pressurized sand mound with a Bobcat excavator in British Columbia",
+    "psm-geotextile-1200": "Geotextile fabric wrapped over a raised pressurized sand mound in British Columbia",
+    "inspect-camera-1200": "Sewer inspection camera and pipe locator beside an open septic access hatch at a British Columbia lakefront property",
+    "inspect-monitor-1200": "Sewer camera monitor showing the inside of a septic pipe in British Columbia",
 }
 
 
@@ -457,6 +457,15 @@ GC_SHOTS = [
     ("gc-gravel-1200", "Gravel bed"),
     ("gc-fence-1200", "Fence-line mound"),
 ]
+PSM_SHOTS = [
+    ("psm-risers-1200", "Tank & chamber install"),
+    ("psm-gravel-1200", "Mound gravel bed"),
+    ("psm-geotextile-1200", "Geotextile fabric wrap"),
+]
+INSPECT_SHOTS = [
+    ("inspect-camera-1200", "Camera & pipe locator"),
+    ("inspect-monitor-1200", "Inside-pipe camera view"),
+]
 WASA_LAKE_SHOTS = [
     ("repair-riser-dig-1200", "Green riser"),
     ("repair-roots-1200", "Root intrusion"),
@@ -465,7 +474,6 @@ WASA_LAKE_SHOTS = [
 REPAIR_SHOTS = [
     ("repair-wood-box-1200", "Wooden access box"),
     ("repair-riser-upgrade-1200", "Green poly riser"),
-    ("repair-new-tank-1200", "Tank and risers"),
     ("repair-grade-1200", "Yard restored"),
 ]
 
@@ -511,36 +519,37 @@ def home():
   <div class="wrap hero-copy">
     <h1>Septic installation and repair in the East Kootenay</h1>
     <p class="lede">Based in Wasa, in the East Kootenay. Septic installation, D-box repair, sand mounds, and water and sewer excavation. We travel all across British Columbia.</p>
+    <p class="trust-line">WorkSafeBC covered. Fully liability insured.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
-      <a class="btn btn-ghost" href="#contact">Request a quote</a>
+      <a class="btn btn-ghost" href="#contact">Get a quote</a>
     </div>
     <p class="hero-note"><a href="/services/repairs">Sewage backup? Start with a D-box locate.</a></p>
   </div>
 </section>
-{job_block("services", "City and municipal utilities", "Water lines, sanitary and storm sewer tie-ins, and municipal trenching. Based in Wasa. We travel all across British Columbia.", UTILITY_SHOTS)}
-<section class="job" id="systems">
+<section class="section" id="services">
   <div class="wrap">
-    <h2>Septic systems</h2>
-    <p class="note"><a href="/services/installation">Installation details</a></p>
-    <h3 id="pressure-distribution">Pressure distribution timed dosing</h3>
-    {gallery(PD_SHOTS)}
-    <h3 id="prince-george">Prince George sand mound</h3>
-    <p class="note">High water table and well and waterbody setbacks.</p>
-    {gallery(PG_SHOTS)}
-    <h3 id="gold-creek">Gold Creek sand mound</h3>
-    {gallery(GC_SHOTS)}
+    <h2>What we do</h2>
+    <div class="svc-grid home-cards">
+      <a class="svc" href="/services/installation">
+        <div class="media">{pic("pd-laterals-1200", ALT["pd-laterals-1200"])}</div>
+        <div class="svc-body"><h3>Septic systems</h3><p>Installations, pressure distribution, and sand mounds.</p></div>
+      </a>
+      <a class="svc" href="/services/repairs">
+        <div class="media">{pic("repair-riser-upgrade-1200", ALT["repair-riser-upgrade-1200"])}</div>
+        <div class="svc-body"><h3>Septic repairs</h3><p>D-box repairs, backups, and riser upgrades.</p></div>
+      </a>
+      <a class="svc" href="/services/inspections">
+        <div class="media">{pic("inspect-camera-1200", ALT["inspect-camera-1200"])}</div>
+        <div class="svc-body"><h3>Septic inspections</h3><p>Sewer and septic camera inspections and pipe locating.</p></div>
+      </a>
+      <a class="svc" href="/services/utilities">
+        <div class="media">{pic("util-sewer-trench-1200", ALT["util-sewer-trench-1200"])}</div>
+        <div class="svc-body"><h3>City utilities</h3><p>City sewer hookups and municipal utility excavation.</p></div>
+      </a>
+    </div>
   </div>
 </section>
-<section class="job" id="repairs"><div class="wrap">
-  <h2>Septic repairs, D-box locate and riser upgrades</h2>
-  <p class="note">A backup does not automatically mean a new system. Often it is a clogged buried D-box restricting effluent flow. A targeted repair can save a full replacement.</p>
-  <h3>Wasa Lake D-Box Repair</h3>
-  {gallery(WASA_LAKE_SHOTS)}
-  <h3>Riser upgrades</h3>
-  {gallery(REPAIR_SHOTS)}
-</div></section>
-<div class="wrap" style="padding-bottom:8px"><a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a> <a class="btn btn-line" href="/services/repairs">D-box locate</a></div>
 <section class="section" id="coverage">
   <div class="wrap">
     <div class="section-head">
@@ -602,6 +611,8 @@ def installation_page():
   <h2 id="gold-creek">Gold Creek sand mound</h2>
   <p class="note">Raised mound for a tight East Kootenay lot.</p>
   {gallery(GC_SHOTS)}
+  <h2 id="pressurized-sand-mound">Pressurized sand mound</h2>
+  {gallery(PSM_SHOTS)}
 </div></section>'''
 
 
@@ -629,7 +640,28 @@ def repairs_page():
   {gallery(WASA_LAKE_SHOTS)}
   <h2>Riser upgrades</h2>
   {gallery(REPAIR_SHOTS)}
-  <p class="note">If the field will not take effluent with the box open, we say so.</p>
+  <p class="note"><a href="/services/inspections">Sewer camera inspections</a> when the line needs to be seen before anyone digs. If the field will not take effluent with the box open, we say so.</p>
+</div></section>'''
+
+
+def inspections_page():
+    hero = page_hero(
+        [("Home", "/"), ("Services", "/#services"), ("Inspections", "")],
+        "Inspections",
+        "Sewer and septic camera inspections in the East Kootenay",
+        "Camera inspections and pipe locating. Find the problem before anyone guesses. Based in Wasa. We travel all across British Columbia.",
+    )
+    return f'''{hero}
+<section class="section"><div class="wrap">
+  <p>We camera sewer and septic lines and locate the pipe. Useful before a dig, a backup, or a real estate deal.</p>
+  <ul>
+    <li>Sewer and septic camera inspections</li>
+    <li>Pipe locating</li>
+    <li>Backup diagnosis</li>
+  </ul>
+  <h2 id="sewer-inspections">Sewer and septic inspections</h2>
+  {gallery(INSPECT_SHOTS)}
+  <p class="note"><a href="/services/repairs">D-box repairs</a> if the camera shows a restriction.</p>
 </div></section>'''
 
 
@@ -710,6 +742,10 @@ def projects_page():
   {gallery(PG_SHOTS)}
   <h2 id="gold-creek">Gold Creek sand mound</h2>
   {gallery(GC_SHOTS)}
+  <h2 id="pressurized-sand-mound">Pressurized sand mound</h2>
+  {gallery(PSM_SHOTS)}
+  <h2 id="inspections">Sewer and septic inspections</h2>
+  {gallery(INSPECT_SHOTS)}
   <h2 id="repairs">Wasa Lake D-Box Repair</h2>
   {gallery(WASA_LAKE_SHOTS)}
   <h2>Riser upgrades</h2>
@@ -818,6 +854,10 @@ FAQS = [
     (
         "Do you locate distribution boxes and clear roots?",
         "Yes. A backup is often a buried, clogged, root-choked, or shifted distribution box, not a dead field. We locate the box and check whether the restriction is there, at a tank baffle, or in a cracked four-inch line. The repair can be a cleaning, a new box, new pipe, and a watertight riser so it can be serviced later. That often saves the existing field and is tens of thousands of dollars less than a full replacement. If the field itself is finished, we say so.",
+    ),
+    (
+        "Do you camera inspect sewer and septic lines?",
+        "Yes. We run a sewer camera and locate the pipe so a backup is diagnosed before anyone digs. Based in Wasa, in the East Kootenay, and we travel all across British Columbia.",
     ),
     (
         "Do you install sand mounds and pressure distribution systems?",
@@ -959,6 +999,15 @@ def main():
          crumbs_schema([("Home", "/"), ("Site evaluation and design", "/services/site-evaluation-design")])],
     )
     add(
+        "/services/inspections",
+        "services/inspections.html",
+        "Sewer & Septic Camera Inspections in the East Kootenay | Clearflow Septic",
+        "Sewer and septic camera inspections and pipe locating in Wasa, Cranbrook, Kimberley, and across British Columbia. Call 778-392-6313.",
+        inspections_page(),
+        [service_schema("Sewer and septic camera inspections", "Camera inspections and pipe locating for sewer and septic lines across the East Kootenay and British Columbia.", "/services/inspections"),
+         crumbs_schema([("Home", "/"), ("Sewer and septic inspections", "/services/inspections")])],
+    )
+    add(
         "/services/real-estate-assessments",
         "services/real-estate-assessments.html",
         "Real Estate Septic Assessments in the East Kootenay | Clearflow Septic",
@@ -1017,7 +1066,7 @@ def main():
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
     print("wrote 404.html")
 
-    urls = ["/", "/services/utilities", "/services/installation", "/services/repairs",
+    urls = ["/", "/services/utilities", "/services/installation", "/services/repairs", "/services/inspections",
             "/services/site-evaluation-design", "/services/real-estate-assessments",
             "/projects", "/locations/cranbrook-septic", "/locations/fernie-sparwood-septic",
             "/locations/golden-radium-invermere-septic", "/faq"]

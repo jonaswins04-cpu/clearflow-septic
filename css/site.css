@@ -25,7 +25,7 @@ body {
   margin: 0;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--ink);
-  background: var(--paper);
+  background: #f7f8f8;
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -235,6 +235,12 @@ header {
 }
 .hero-note { margin-top: 16px; font-weight: 700; }
 .hero-note a { color: #fff; }
+.trust-line { margin: 18px 0 0; font-weight: 700; letter-spacing: 0.01em; }
+.home-cards { margin-top: 22px; }
+.home-cards .media { aspect-ratio: 16/10; }
+.home-cards .svc-body { padding: 16px 18px 18px; }
+.home-cards h3 { font-size: 1.2rem; }
+.nav-menu > a { font-size: 0.95rem; }
 
 .backup-band { background: #fff; border-bottom: 1px solid var(--line); }
 .backup-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: center; padding: 32px 0; }
