@@ -418,10 +418,10 @@ ALT = {
     "gc-lids-1200": "Three concrete septic tank access lids installed beside a home in Gold Creek",
     "gc-gravel-1200": "Gravel bed on the Gold Creek sand mound with a rotary laser, grade rod, rake, and Bobcat excavator",
     "gc-fence-1200": "Long gravel mound along a fence line in Gold Creek, Bobcat excavator at the far end",
-    "repair-riser-dig-1200": "Mini excavator beside a green septic riser lid and access cover in a residential yard",
-    "repair-roots-1200": "Tree roots packed through a concrete septic chamber found while locating a distribution box",
+    "repair-riser-dig-1200": "Wasa Lake D-box repair: mini excavator beside a green septic riser lid and access cover",
+    "repair-roots-1200": "Wasa Lake D-box repair: tree roots packed through a concrete septic chamber",
     "repair-wood-box-1200": "Exposed septic access chamber with a wooden riser frame and concrete lid",
-    "repair-cracked-pipe-1200": "Cracked four-inch PVC sanitary pipe with tree roots growing through the break",
+    "repair-cracked-pipe-1200": "Wasa Lake D-box repair: cracked four-inch PVC sanitary pipe with tree roots through the break",
     "repair-grade-1200": "Residential yard backfilled and graded after a septic repair, equipment still on site",
     "repair-riser-upgrade-1200": "Rotted wooden septic access box beside a new green poly riser ready to replace it",
     "repair-new-tank-1200": "New ribbed poly septic tank in a clean excavation, fitted with green risers and PVC inlet and outlet piping",
@@ -457,9 +457,12 @@ GC_SHOTS = [
     ("gc-gravel-1200", "Gravel bed"),
     ("gc-fence-1200", "Fence-line mound"),
 ]
-REPAIR_SHOTS = [
+WASA_LAKE_SHOTS = [
+    ("repair-riser-dig-1200", "Green riser"),
     ("repair-roots-1200", "Root intrusion"),
     ("repair-cracked-pipe-1200", "Cracked 4-inch pipe"),
+]
+REPAIR_SHOTS = [
     ("repair-wood-box-1200", "Wooden access box"),
     ("repair-riser-upgrade-1200", "Green poly riser"),
     ("repair-new-tank-1200", "Tank and risers"),
@@ -529,7 +532,14 @@ def home():
     {gallery(GC_SHOTS)}
   </div>
 </section>
-{job_block("repairs", "Septic repairs, D-box locate and riser upgrades", "A backup does not automatically mean a new system. Often it is a clogged buried D-box restricting effluent flow. A targeted repair can save a full replacement.", REPAIR_SHOTS)}
+<section class="job" id="repairs"><div class="wrap">
+  <h2>Septic repairs, D-box locate and riser upgrades</h2>
+  <p class="note">A backup does not automatically mean a new system. Often it is a clogged buried D-box restricting effluent flow. A targeted repair can save a full replacement.</p>
+  <h3>Wasa Lake D-Box Repair</h3>
+  {gallery(WASA_LAKE_SHOTS)}
+  <h3>Riser upgrades</h3>
+  {gallery(REPAIR_SHOTS)}
+</div></section>
 <div class="wrap" style="padding-bottom:8px"><a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a> <a class="btn btn-line" href="/services/repairs">D-box locate</a></div>
 <section class="section" id="coverage">
   <div class="wrap">
@@ -615,7 +625,9 @@ def repairs_page():
     <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
     <a class="btn btn-line" href="#contact">Request a diagnostic locate</a>
   </div>
-  <h2>D-box locate and riser upgrades</h2>
+  <h2>Wasa Lake D-Box Repair</h2>
+  {gallery(WASA_LAKE_SHOTS)}
+  <h2>Riser upgrades</h2>
   {gallery(REPAIR_SHOTS)}
   <p class="note">If the field will not take effluent with the box open, we say so.</p>
 </div></section>'''
@@ -698,7 +710,9 @@ def projects_page():
   {gallery(PG_SHOTS)}
   <h2 id="gold-creek">Gold Creek sand mound</h2>
   {gallery(GC_SHOTS)}
-  <h2 id="repairs">D-box locate and riser upgrades</h2>
+  <h2 id="repairs">Wasa Lake D-Box Repair</h2>
+  {gallery(WASA_LAKE_SHOTS)}
+  <h2>Riser upgrades</h2>
   {gallery(REPAIR_SHOTS)}
 </div></section>'''
 
@@ -930,9 +944,9 @@ def main():
         "/services/repairs",
         "services/repairs.html",
         "Septic Repair & D-Box Locate in the East Kootenay | Clearflow Septic",
-        "Septic repair and distribution box locate in Cranbrook, Kimberley, Fernie, Invermere, and Golden. A backup is often a clogged D-box, not a new field. Call 778-392-6313.",
+        "Septic repair and Wasa Lake D-box locate in Cranbrook, Kimberley, Fernie, Invermere, and Golden. A backup is often a clogged D-box, not a new field. Call 778-392-6313.",
         repairs_page(),
-        [service_schema("Septic repairs and distribution box locate", "Diagnostic locate of buried distribution boxes. Targeted repair of clogged, root-choked, or shifted D-boxes, tank baffles, and cracked 4-inch lines, often instead of a full system replacement.", "/services/repairs"),
+        [service_schema("Septic repairs and Wasa Lake D-box locate", "Wasa Lake D-box repair plus distribution box locate, root clearing, cracked 4-inch pipe replacement, and riser upgrades across the East Kootenay.", "/services/repairs"),
          crumbs_schema([("Home", "/"), ("Septic repairs", "/services/repairs")])],
     )
     add(
