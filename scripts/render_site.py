@@ -373,13 +373,16 @@ def shell(path, title, description, main, schemas, preload=False, robots="index,
 </main>
 {footer()}
 <dialog id="lightbox" class="lightbox" aria-label="Photo gallery">
-  <button class="lb-close" type="button">Close</button>
-  <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
-  <button class="lb-next" type="button" aria-label="Next photo">›</button>
-  <div class="lb-stage"><img alt="" width="1200" height="900"></div>
+  <div class="lb-bar">
+    <p class="lb-title"></p>
+    <button class="lb-close" type="button">Close</button>
+  </div>
+  <div class="lb-track" tabindex="0"></div>
   <p class="lb-cap"></p>
   <p class="lb-count" aria-live="polite"></p>
   <div class="lb-dots"></div>
+  <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <button class="lb-next" type="button" aria-label="Next photo">›</button>
 </dialog>
 <script src="/js/site.js" defer></script>
 </body>
@@ -500,7 +503,7 @@ def cover(anchor, title, note, shots):
     note_html = f'<p class="note">{esc(note)}</p>' if note else ""
     return (
         f'<article class="cover" id="{anchor}">'
-        f'<button class="cover-open" type="button" data-slides="{slides_json(shots)}" '
+        f'<button class="cover-open" type="button" data-title="{esc(title)}" data-slides="{slides_json(shots)}" '
         f'aria-label="Open {esc(title)}, {count_label}">'
         f'{pic(stem, ALT[stem])}'
         f'<span class="count">{GALLERY_ICON}{count_label}<small>Tap to swipe</small></span>'

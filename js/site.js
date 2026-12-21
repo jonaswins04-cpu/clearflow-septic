@@ -34,23 +34,19 @@
 
   var dialog = document.getElementById("lightbox");
   if (dialog) {
-    var stage = dialog.querySelector(".lb-stage");
-    var lbImg = dialog.querySelector("img");
+    var track = dialog.querySelector(".lb-track");
+    var lbTitle = dialog.querySelector(".lb-title");
     var lbCap = dialog.querySelector(".lb-cap");
     var lbCount = dialog.querySelector(".lb-count");
     var lbDots = dialog.querySelector(".lb-dots");
     var items = [];
     var index = 0;
-    var startX = 0;
-    var dragX = 0;
-    var dragging = false;
+    var scrollFrame = 0;
 
     function paint(i) {
       if (!items.length) return;
       index = (i + items.length) % items.length;
       var item = items[index];
-      lbImg.src = item.src;
-      lbImg.alt = item.alt || "";
       lbCap.textContent = item.cap || "";
       lbCount.textContent = (index + 1) + " / " + items.length;
       Array.prototype.forEach.call(lbDots.children, function (dot, n) {
@@ -61,38 +57,55 @@
       });
     }
 
-    function openSlides(slides) {
+    function goTo(i, smooth) {
+      if (!items.length) return;
+      var next = (i + items.length) % items.length;
+      var width = track.clientWidth || 1;
+      paint(next);
+      track.scrollTo({ left: next * width, behavior: smooth ? "smooth" : "auto" });
+    }
+
+    function syncFromScroll() {
+      if (!items.length) return;
+      var width = track.clientWidth || 1;
+      var next = Math.round(track.scrollLeft / width);
+      if (next < 0) next = 0;
+      if (next > items.length - 1) next = items.length - 1;
+      if (next !== index) paint(next);
+    }
+
+    function openSlides(slides, title) {
       items = slides;
+      index = 0;
+      lbTitle.textContent = title || "";
+      track.textContent = "";
       lbDots.textContent = "";
-      items.forEach(function (_, n) {
+      slides.forEach(function (slide, n) {
+        var cell = document.createElement("div");
+        cell.className = "lb-slide";
+        var img = document.createElement("img");
+        img.src = slide.src;
+        img.alt = slide.alt || "";
+        img.draggable = false;
+        img.width = 1200;
+        img.height = 900;
+        cell.appendChild(img);
+        track.appendChild(cell);
         var dot = document.createElement("button");
         dot.type = "button";
         dot.className = "lb-dot";
         dot.setAttribute("aria-label", "Photo " + (n + 1));
-        dot.addEventListener("click", function () { paint(n); });
+        dot.addEventListener("click", function () { goTo(n, true); });
         lbDots.appendChild(dot);
       });
-      lbImg.style.transition = "none";
-      lbImg.style.transform = "";
       paint(0);
+      document.documentElement.classList.add("lb-open");
       dialog.showModal();
-    }
-
-    function slideTo(dir) {
-      var width = stage.clientWidth || 320;
-      lbImg.style.transition = "transform .22s ease";
-      lbImg.style.transform = "translateX(" + (dir < 0 ? width : -width) + "px)";
-      window.setTimeout(function () {
-        lbImg.style.transition = "none";
-        lbImg.style.transform = "translateX(" + (dir < 0 ? -width : width) + "px)";
-        paint(index + (dir < 0 ? -1 : 1));
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            lbImg.style.transition = "transform .22s ease";
-            lbImg.style.transform = "translateX(0)";
-          });
-        });
-      }, 200);
+      track.scrollLeft = 0;
+      requestAnimationFrame(function () {
+        track.scrollLeft = 0;
+        syncFromScroll();
+      });
     }
 
     document.querySelectorAll(".cover-open").forEach(function (button) {
@@ -104,49 +117,41 @@
           slides = [];
         }
         if (!slides.length) return;
-        openSlides(slides);
+        openSlides(slides, button.getAttribute("data-title") || "");
       });
     });
 
+    track.addEventListener("scroll", function () {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(function () {
+        scrollFrame = 0;
+        syncFromScroll();
+      });
+    }, { passive: true });
+
     dialog.querySelector(".lb-close").addEventListener("click", function () { dialog.close(); });
-    dialog.querySelector(".lb-prev").addEventListener("click", function () { slideTo(-1); });
-    dialog.querySelector(".lb-next").addEventListener("click", function () { slideTo(1); });
+    dialog.querySelector(".lb-prev").addEventListener("click", function () { goTo(index - 1, true); });
+    dialog.querySelector(".lb-next").addEventListener("click", function () { goTo(index + 1, true); });
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", function () {
-      dragging = false;
-      lbImg.style.transition = "none";
-      lbImg.style.transform = "";
-    });
-
-    stage.addEventListener("touchstart", function (event) {
-      if (event.touches.length !== 1) return;
-      dragging = true;
-      startX = event.touches[0].clientX;
-      dragX = 0;
-      lbImg.style.transition = "none";
-    }, { passive: true });
-    stage.addEventListener("touchmove", function (event) {
-      if (!dragging) return;
-      dragX = event.touches[0].clientX - startX;
-      lbImg.style.transform = "translateX(" + dragX + "px)";
-    }, { passive: true });
-    stage.addEventListener("touchend", function () {
-      if (!dragging) return;
-      dragging = false;
-      if (dragX <= -48) slideTo(1);
-      else if (dragX >= 48) slideTo(-1);
-      else {
-        lbImg.style.transition = "transform .2s ease";
-        lbImg.style.transform = "translateX(0)";
-      }
+      document.documentElement.classList.remove("lb-open");
+      track.textContent = "";
+      items = [];
+      index = 0;
     });
 
     document.addEventListener("keydown", function (event) {
       if (!dialog.open) return;
-      if (event.key === "ArrowRight") slideTo(1);
-      if (event.key === "ArrowLeft") slideTo(-1);
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goTo(index + 1, true);
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goTo(index - 1, true);
+      }
     });
   }
 
