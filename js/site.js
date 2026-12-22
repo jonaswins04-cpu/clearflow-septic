@@ -47,7 +47,9 @@
       if (!items.length) return;
       index = (i + items.length) % items.length;
       var item = items[index];
-      lbCap.textContent = item.cap || "";
+      var cap = item.cap || "";
+      lbCap.textContent = cap;
+      lbCap.hidden = !cap;
       lbCount.textContent = (index + 1) + " / " + items.length;
       Array.prototype.forEach.call(lbDots.children, function (dot, n) {
         var on = n === index;

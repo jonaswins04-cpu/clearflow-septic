@@ -12,7 +12,7 @@ SITE = "https://www.clearflowseptic.ca"
 EMAIL = "Clearflowsepticbc@gmail.com"
 PHONE = "778-392-6313"
 TEL = "+17783926313"
-ASSET_V = "5"
+ASSET_V = "6"
 PHONE_SVG = (
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
     '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/>'
@@ -48,8 +48,8 @@ def hero_pic(alt):
     )
 
 
-def figure(stem, alt, caption):
-    return f'<figure class="shot">{pic(stem, alt)}<figcaption>{esc(caption)}</figcaption></figure>'
+def figure(stem, alt):
+    return f'<figure class="shot">{pic(stem, alt)}</figure>'
 
 
 def ld(obj):
@@ -434,57 +434,57 @@ ALT = {
 }
 
 
-# Append a ("photo-stem", "Short caption") pair when new utility photos are added.
+# Append a photo stem when new utility photos are added. Visible captions stay off.
 SEWER_SHOTS = [
-    ("util-sewer-trench-1200", "City sewer trench"),
-    ("util-sewer-cleanout-1200", "Sewer cleanout"),
-    ("util-sewer-grade-1200", "Yard restored"),
+    ("util-sewer-trench-1200", ""),
+    ("util-sewer-cleanout-1200", ""),
+    ("util-sewer-grade-1200", ""),
 ]
 WATERLINE_SHOTS = [
-    ("util-waterline-trench-1200", "Waterline trench"),
-    ("util-waterline-grade-1200", "Backfilled & graded"),
+    ("util-waterline-trench-1200", ""),
+    ("util-waterline-grade-1200", ""),
 ]
 UTILITY_SHOTS = SEWER_SHOTS + WATERLINE_SHOTS
 PD_SHOTS = [
-    ("pd-finished-1200", "Finished bed"),
-    ("pd-laterals-1200", "Distribution laterals"),
-    ("pd-drain-rock-1200", "Drain rock bed"),
-    ("pd-sand-grade-1200", "Laser-graded sand"),
+    ("pd-finished-1200", ""),
+    ("pd-laterals-1200", ""),
+    ("pd-drain-rock-1200", ""),
+    ("pd-sand-grade-1200", ""),
 ]
 PG_SHOTS = [
-    ("pg-mound-done-1200", "Finished mound"),
-    ("pg-log-home-1200", "Risers at grade"),
-    ("pg-twin-tanks-1200", "Twin tanks"),
-    ("pg-manifold-1200", "Manifold and laterals"),
-    ("pg-laterals-1200", "Mound laterals"),
-    ("pg-sand-grade-1200", "Graded sand bed"),
+    ("pg-mound-done-1200", ""),
+    ("pg-log-home-1200", ""),
+    ("pg-twin-tanks-1200", ""),
+    ("pg-manifold-1200", ""),
+    ("pg-laterals-1200", ""),
+    ("pg-sand-grade-1200", ""),
 ]
 GC_SHOTS = [
-    ("gc-geotextile-1200", "Geotextile cover"),
-    ("gc-lids-1200", "Tank lids"),
-    ("gc-gravel-1200", "Gravel bed"),
-    ("gc-fence-1200", "Fence-line mound"),
+    ("gc-geotextile-1200", ""),
+    ("gc-lids-1200", ""),
+    ("gc-gravel-1200", ""),
+    ("gc-fence-1200", ""),
 ]
 INSPECT_SHOTS = [
-    ("inspect-camera-1200", "Camera & pipe locator"),
-    ("inspect-monitor-1200", "Inside-pipe camera view"),
+    ("inspect-camera-1200", ""),
+    ("inspect-monitor-1200", ""),
 ]
 WASA_LAKE_SHOTS = [
-    ("repair-riser-dig-1200", "Green riser"),
-    ("repair-roots-1200", "Root intrusion"),
-    ("repair-cracked-pipe-1200", "Cracked 4-inch pipe"),
+    ("repair-riser-dig-1200", ""),
+    ("repair-roots-1200", ""),
+    ("repair-cracked-pipe-1200", ""),
 ]
 REPAIR_SHOTS = [
-    ("repair-riser-upgrade-1200", "Green poly riser"),
-    ("repair-wood-box-1200", "Wooden access box"),
-    ("repair-grade-1200", "Yard restored"),
+    ("repair-riser-upgrade-1200", ""),
+    ("repair-wood-box-1200", ""),
+    ("repair-grade-1200", ""),
 ]
 
 
 def slides_json(shots):
     payload = [
-        {"src": f"/photos/{stem}.jpg", "alt": ALT[stem], "cap": cap}
-        for stem, cap in shots
+        {"src": f"/photos/{stem}.jpg", "alt": ALT[stem], "cap": ""}
+        for stem, _cap in shots
     ]
     return esc(json.dumps(payload))
 
@@ -728,8 +728,8 @@ def realestate_page():
   </ul>
   <p>This is a contractor’s assessment of the system on that day. It is the notes and the number both sides can read. It is not a promise that a lender will accept it in place of whatever else their file asks for. If the visit shows the field is finished, we say so, and we can price the replacement.</p>
   <p>Call with the subject-removal date first. If we cannot make it in time, we will say so.</p>
-  <div style="margin-top:22px">{figure("pg-log-home-1200", ALT["pg-log-home-1200"], "Risers at grade")}</div>
-  <div style="margin-top:18px">{figure("repair-riser-upgrade-1200", ALT["repair-riser-upgrade-1200"], "Riser upgrade")}</div>
+  <div style="margin-top:22px">{figure("pg-log-home-1200", ALT["pg-log-home-1200"])}</div>
+  <div style="margin-top:18px">{figure("repair-riser-upgrade-1200", ALT["repair-riser-upgrade-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
     ("/services/repairs", "Repairs", "If the assessment turns into a d-box, pipe, or tank job."),
@@ -783,7 +783,7 @@ def cranbrook_page():
     <li><a href="/services/utilities">Utility excavation</a> where the city services are at the lot</li>
   </ul>
   <p>Based in Wasa. We travel all across British Columbia. WorkSafeBC covered. Fully liability insured. Call <a href="tel:{TEL}">{PHONE}</a>.</p>
-  <div style="margin-top:22px">{figure("gc-fence-1200", ALT["gc-fence-1200"], "Gold Creek sand mound")}</div>
+  <div style="margin-top:22px">{figure("gc-fence-1200", ALT["gc-fence-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
     ("/locations/fernie-sparwood-septic", "Fernie & Sparwood", "Elk Valley, Jaffray, and Baynes Lake."),
@@ -812,7 +812,7 @@ def fernie_page():
     <li>Winter access for tanks, sand, and rock</li>
   </ul>
   <p>Based in Wasa. Fernie and Sparwood are part of the regular East Kootenay run, and we travel all across British Columbia. WorkSafeBC covered. Fully liability insured.</p>
-  <div style="margin-top:22px">{figure("pd-finished-1200", ALT["pd-finished-1200"], "Pressure distribution timed dosing")}</div>
+  <div style="margin-top:22px">{figure("pd-finished-1200", ALT["pd-finished-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
     ("/locations/cranbrook-septic", "Cranbrook & Wasa", "Home base, Gold Creek, and Kimberley."),
@@ -836,7 +836,7 @@ def columbia_page():
   <h2>Sales, shops, and town services</h2>
   <p>A lot of Columbia Valley calls start as a sale. <a href="/services/real-estate-assessments">Real estate assessments</a> are written notes, photos, and a repair-or-replace quote while subjects are still open. If the town has water or sewer at the lot — Invermere, Radium, Golden — <a href="/services/utilities">utility excavation</a> covers the service trench. Rural repairs, including distribution box locates and tank replacement, are on the <a href="/services/repairs">repairs page</a>.</p>
   <p>Based in Wasa. We travel all across British Columbia, including the Columbia Valley. WorkSafeBC covered. Fully liability insured. Call <a href="tel:{TEL}">{PHONE}</a>.</p>
-  <div style="margin-top:22px">{figure("pg-mound-done-1200", ALT["pg-mound-done-1200"], "Prince George sand mound")}</div>
+  <div style="margin-top:22px">{figure("pg-mound-done-1200", ALT["pg-mound-done-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
     ("/services/site-evaluation-design", "Site evaluation", "Setbacks and water table before a price."),
