@@ -115,6 +115,7 @@ def business():
             "Pressure distribution timed dosing",
             "Sand mound septic systems",
             "Gold Creek Pressurized Sand Mound",
+            "Engineered Septic System",
             "Septic repair and distribution box locate",
             "Sewer and septic camera inspections",
             "Municipal water and sewer connections",
@@ -130,6 +131,7 @@ def business():
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pressure distribution timed dosing systems", "url": f"{SITE}/services/installation"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sand mound septic systems", "url": f"{SITE}/services/installation"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gold Creek Pressurized Sand Mound", "url": f"{SITE}/services/installation#gold-creek"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Engineered Septic System", "url": f"{SITE}/services/installation#engineered-septic"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Septic repair and distribution box locate", "url": f"{SITE}/services/repairs"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sewer and septic camera inspections", "url": f"{SITE}/services/inspections"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Septic site evaluation", "url": f"{SITE}/services/site-evaluation-design"}},
@@ -431,6 +433,13 @@ ALT = {
     "util-waterline-grade-1200": "Backfilled and graded city waterline beside a house and sidewalk in British Columbia",
     "inspect-camera-1200": "Sewer inspection camera and pipe locator beside an open septic access hatch at a British Columbia lakefront property",
     "inspect-monitor-1200": "Sewer camera monitor showing the inside of a septic pipe in British Columbia",
+    "ess-geotextile-1200": "Stepped engineered septic modules wrapped in geotextile on a sand bed beside a lakeside road",
+    "ess-modules-1200": "Laser-leveled engineered septic modules with white inspection pipes set in sand on a sloped lot",
+    "ess-manifold-1200": "Pressurized distribution manifold feeding engineered septic modules on a sand bed",
+    "ess-tank-bed-1200": "Septic tank lids set in sand bedding with a Case CX37C excavator beside the excavation",
+    "ess-risers-1200": "Case CX37C mini excavator beside green septic tank lids and white riser pipes",
+    "ess-excavator-1200": "Graded septic field with green tank lids, white risers, and a Case excavator by the road",
+    "ess-chalet-1200": "Graded slope and gravel drive beside a wood chalet after an engineered septic install",
 }
 
 
@@ -464,6 +473,15 @@ GC_SHOTS = [
     ("gc-lids-1200", ""),
     ("gc-gravel-1200", ""),
     ("gc-fence-1200", ""),
+]
+ESS_SHOTS = [
+    ("ess-geotextile-1200", ""),
+    ("ess-modules-1200", ""),
+    ("ess-manifold-1200", ""),
+    ("ess-tank-bed-1200", ""),
+    ("ess-risers-1200", ""),
+    ("ess-excavator-1200", ""),
+    ("ess-chalet-1200", ""),
 ]
 INSPECT_SHOTS = [
     ("inspect-camera-1200", ""),
@@ -618,7 +636,7 @@ def installation_page():
         [("Home", "/"), ("Services", "/#services"), ("Installation", "")],
         "Septic installation",
         "Septic installation in the East Kootenay",
-        "Conventional fields, pressure distribution, and sand mounds. Based in Wasa. We travel all across British Columbia.",
+        "Conventional fields, pressure distribution, sand mounds, and engineered systems. Based in Wasa. We travel all across British Columbia.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap">
@@ -626,6 +644,7 @@ def installation_page():
     ("pressure-distribution", "Pressure Distribution Timed Dosing", "Effluent is dosed evenly across the field.", PD_SHOTS),
     ("prince-george", "Prince George Sand Mound", "High water table and well and waterbody setbacks.", PG_SHOTS),
     ("gold-creek", "Gold Creek Pressurized Sand Mound", "", GC_SHOTS),
+    ("engineered-septic", "Engineered Septic System", "", ESS_SHOTS),
   ])}
 </div></section>'''
 
@@ -744,7 +763,7 @@ def projects_page():
         [("Home", "/"), ("Projects", "")],
         "Our work",
         "Septic job photos from the East Kootenay",
-        "Pressure distribution, sand mounds in Gold Creek and Prince George, and D-box repairs.",
+        "Pressure distribution, sand mounds, an engineered septic system, and D-box repairs.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap">
@@ -754,6 +773,7 @@ def projects_page():
     ("pressure-distribution", "Pressure Distribution Timed Dosing", "", PD_SHOTS),
     ("prince-george", "Prince George Sand Mound", "High water table and well and waterbody setbacks.", PG_SHOTS),
     ("gold-creek", "Gold Creek Pressurized Sand Mound", "", GC_SHOTS),
+    ("engineered-septic", "Engineered Septic System", "", ESS_SHOTS),
     ("sewer-inspections", "Sewer & Septic Camera Inspections", "", INSPECT_SHOTS),
     ("wasa-lake", "Wasa Lake D-Box Repair", "", WASA_LAKE_SHOTS),
     ("riser-upgrades", "Riser Upgrades", "", REPAIR_SHOTS),

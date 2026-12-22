@@ -33,6 +33,13 @@ JOBS = [
     # 490fcb graphic sludge/wipes — omitted from the public site on purpose
     ("repair-riser-upgrade", "46733b6d657b2149f7e5f339ae9191656931605f5b17de7750583ca2e66b6735", (1200,)),
     ("repair-new-tank", "2846408fc3f70ea461a3a101f66417dc14250996349735b642acb65ebc28f5a0", (1200,)),
+    ("ess-geotextile", "e36941b47874ebba55f8251c4f7219652d3033ec3ebf335e6ed32a7d6e42546a", (1200,)),
+    ("ess-modules", "0427634e78f616b7b990c40917e36ea99921652212561a8ce3d5b333c8277359", (1200,)),
+    ("ess-manifold", "023650fbce6e472c8f8e28d30b2a266c3d3d55beb17f10639d9dd5cbdf1e8052", (1200,)),
+    ("ess-tank-bed", "6ee4562887233caf8f045b3261a4b1b387d482c5ef634733789a2dda87766384", (1200,)),
+    ("ess-risers", "8a8ec263af77ccba1c444e04f1c942a7a0102dc981f8e404fbe436c1a6307f9b", (1200,)),
+    ("ess-excavator", "bc227488b3d8f6a03602d39c072fc84975b2ca8652396a71b6073015b5a7c54f", (1200,)),
+    ("ess-chalet", "acd8604f9ed366c58ae81a3063853c81ff2bd8f7408fc6c40e3d91cdc40fa335", (1200,)),
 ]
 
 
