@@ -1,4 +1,40 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/installation", "destination": "/services/installation", "permanent": true },
+    { "source": "/services/installations", "destination": "/services/installation", "permanent": true },
+    { "source": "/repairs", "destination": "/services/repairs", "permanent": true },
+    { "source": "/repairs.html", "destination": "/services/repairs", "permanent": true },
+    { "source": "/real-estate-assessments", "destination": "/services/real-estate-assessments", "permanent": true },
+    { "source": "/site-evaluation-design", "destination": "/services/site-evaluation-design", "permanent": true },
+    { "source": "/cranbrook-septic", "destination": "/locations/cranbrook-septic", "permanent": true },
+    { "source": "/fernie-sparwood-septic", "destination": "/locations/fernie-sparwood-septic", "permanent": true },
+    { "source": "/golden-radium-invermere-septic", "destination": "/locations/golden-radium-invermere-septic", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/photos/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+    },
+    {
+      "source": "/brand/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
 }

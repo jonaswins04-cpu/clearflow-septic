@@ -13,11 +13,11 @@
     <path d="M0 36 Q46 11 92 36 T184 36" stroke="#0C8FB0" stroke-width="11"/>
     <path d="M0 72 Q46 47 92 72 T184 72" stroke="#9BDCEF" stroke-width="11"/>
   </g>
-  <text x="72" y="256" font-family="Figtree" font-size="70" font-weight="800" fill="#FFFFFF" letter-spacing="-2">Clear<tspan fill="#9BDCEF">flow</tspan></text>
-  <text x="76" y="304" font-family="Figtree" font-size="26" font-weight="700" fill="#9BDCEF" letter-spacing="11">SEPTIC SYSTEMS</text>
+  <text x="72" y="256" font-family="Arial, Helvetica, sans-serif" font-size="70" font-weight="800" fill="#FFFFFF" letter-spacing="-2">Clear<tspan fill="#9BDCEF">flow</tspan></text>
+  <text x="76" y="304" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#9BDCEF" letter-spacing="11">SEPTIC SYSTEMS</text>
   <rect x="76" y="338" width="64" height="4" fill="#0C8FB0"/>
-  <text x="72" y="402" font-family="Figtree" font-size="33" font-weight="700" fill="#FFFFFF">Design · Install · Inspection · Repair</text>
-  <text x="72" y="450" font-family="Figtree" font-size="27" font-weight="500" fill="#EFF7FA">Serving all of British Columbia</text>
-  <text x="72" y="498" font-family="Figtree" font-size="27" font-weight="600" fill="#9BDCEF" font-style="italic">Quality work at a fair price</text>
-  <text x="72" y="552" font-family="Figtree" font-size="20" font-weight="500" fill="#7FB8CF" letter-spacing="1">A division of Kootenay Earth Worx</text>
+  <text x="72" y="402" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#FFFFFF">Septic systems &amp; utility excavation</text>
+  <text x="72" y="450" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="500" fill="#EFF7FA">Wasa, BC — East Kootenay</text>
+  <text x="72" y="498" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600" fill="#9BDCEF">778-392-6313</text>
+  <text x="72" y="552" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#7FB8CF" letter-spacing="0.4">Clearflowsepticbc@gmail.com</text>
 </svg>
