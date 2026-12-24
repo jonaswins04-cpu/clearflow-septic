@@ -219,13 +219,14 @@ def nav(current):
 
 def footer():
     services = "\n".join(f'<li><a href="{href}">{esc(label)}</a></li>' for href, label in NAV_SERVICES)
+    services += '\n<li><a href="/faq">FAQ</a></li>'
     areas = "\n".join(f'<li><a href="{href}">{esc(label)}</a></li>' for href, label, _ in NAV_AREAS)
     return f'''<footer>
   <div class="wrap foot">
     <div>
       <h2>Clearflow Septic</h2>
-      <p>Based in Wasa, BC, in the East Kootenay. We travel all across British Columbia for septic installation, repairs, and utility excavation.</p>
-      <p>WorkSafeBC covered. Fully liability insured.</p>
+      <p>Septic installation, repairs, inspections, and utility excavation. Based in Wasa, serving the East Kootenay and travelling throughout British Columbia.</p>
+      <p>WorkSafeBC coverage and full liability insurance.</p>
     </div>
     <div>
       <h2>Services</h2>
@@ -257,11 +258,11 @@ def contact_block():
   <div class="wrap contact-grid">
     <div>
       <h2>Request a quote</h2>
-      <p class="lede">A call or text is the fastest way through. The form lands in the same inbox, and we reply within one business day.</p>
+      <p class="lede">Call or text for the fastest response. You can also send the form below, and we will reply within one business day.</p>
       <div class="contact-line"><strong>Phone / text</strong><a href="tel:{TEL}">{PHONE}</a></div>
       <div class="contact-line"><strong>Email</strong><a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="contact-line"><strong>Based in</strong><span>Wasa, BC — East Kootenay</span></div>
-      <div class="contact-line"><strong>Coverage</strong><span>WorkSafeBC covered. Fully liability insured.</span></div>
+      <div class="contact-line"><strong>Coverage</strong><span>WorkSafeBC coverage and full liability insurance.</span></div>
     </div>
     <form id="quote-form" action="https://formsubmit.co/{EMAIL}" method="POST">
       <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
@@ -308,11 +309,11 @@ def contact_block():
       </div>
       <div class="field">
         <label for="f-msg">Details</label>
-        <textarea id="f-msg" name="message" placeholder="Lot, timeline, wells or water nearby, and anything you already know about the system."></textarea>
+        <textarea id="f-msg" name="message" placeholder="Lot size, timeline, nearby wells or water, and anything you know about the existing system."></textarea>
         <div class="hint"></div>
       </div>
       <button class="btn btn-primary" type="submit" style="width:100%">Request a quote</button>
-      <p class="form-note">Or <a href="mailto:{EMAIL}">email {EMAIL}</a> or call <a href="tel:{TEL}">{PHONE}</a>. We use this only to reply to you.</p>
+      <p class="form-note">Or email <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="tel:{TEL}">{PHONE}</a>. Your information is only used to reply to you.</p>
       <noscript><p class="form-note">If the form cannot send, email <a href="mailto:{EMAIL}">{EMAIL}</a> or call {PHONE}.</p></noscript>
     </form>
   </div>
@@ -553,13 +554,13 @@ def home():
   {hero_pic(hero_alt)}
   <div class="wrap hero-copy">
     <h1>Septic installation and repair in the East Kootenay</h1>
-    <p class="lede">Based in Wasa, in the East Kootenay. Septic installation, D-box repair, sand mounds, and water and sewer excavation. We travel all across British Columbia.</p>
-    <p class="trust-line">WorkSafeBC covered. Fully liability insured.</p>
+    <p class="lede">Clearflow Septic installs, repairs, and inspects septic systems, and excavates for water and sewer connections. Based in Wasa and available for projects across British Columbia.</p>
+    <p class="trust-line">WorkSafeBC coverage and full liability insurance.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
       <a class="btn btn-ghost" href="#contact">Get a quote</a>
     </div>
-    <p class="hero-note"><a href="/services/repairs">Sewage backup? Start with a D-box locate.</a></p>
+    <p class="hero-note"><a href="/services/repairs">Sewage backing up? Start with a D-box locate.</a></p>
   </div>
 </section>
 <section class="section" id="services">
@@ -568,19 +569,19 @@ def home():
     <div class="svc-grid home-cards">
       <a class="svc" href="/services/installation">
         <div class="media">{pic("pd-laterals-1200", ALT["pd-laterals-1200"])}</div>
-        <div class="svc-body"><h3>Septic systems</h3><p>Installations, pressure distribution, and sand mounds.</p></div>
+        <div class="svc-body"><h3>Septic systems</h3><p>New installations, pressure distribution, and sand mounds.</p></div>
       </a>
       <a class="svc" href="/services/repairs">
         <div class="media">{pic("repair-riser-upgrade-1200", ALT["repair-riser-upgrade-1200"])}</div>
-        <div class="svc-body"><h3>Septic repairs</h3><p>D-box repairs, backups, and riser upgrades.</p></div>
+        <div class="svc-body"><h3>Septic repairs</h3><p>Backups, distribution box repairs, and riser upgrades.</p></div>
       </a>
       <a class="svc" href="/services/inspections">
         <div class="media">{pic("inspect-camera-1200", ALT["inspect-camera-1200"])}</div>
-        <div class="svc-body"><h3>Septic inspections</h3><p>Sewer and septic camera inspections and pipe locating.</p></div>
+        <div class="svc-body"><h3>Septic inspections</h3><p>Camera inspections and pipe locating for sewer and septic lines.</p></div>
       </a>
       <a class="svc" href="/services/utilities">
         <div class="media">{pic("util-sewer-trench-1200", ALT["util-sewer-trench-1200"])}</div>
-        <div class="svc-body"><h3>City utilities</h3><p>City sewer hookups, waterlines, and utility excavation.</p></div>
+        <div class="svc-body"><h3>City utilities</h3><p>Sewer hookups, waterlines, and utility excavation.</p></div>
       </a>
     </div>
   </div>
@@ -588,21 +589,21 @@ def home():
 <section class="section" id="coverage">
   <div class="wrap">
     <div class="section-head">
-      <h2>Based in Wasa. We travel all across BC.</h2>
-      <p class="lede">Home ground is the East Kootenay: Cranbrook, Kimberley, the communities between them, the Elk Valley, and the Columbia Valley. The same crew travels anywhere in British Columbia. The Prince George sand mound is one of those jobs.</p>
+      <h2>Based in Wasa. Working across BC.</h2>
+      <p class="lede">Most of our work is in the East Kootenay, including Cranbrook, Kimberley, the Elk Valley, and the Columbia Valley. We also travel for projects elsewhere in the province, including a sand mound we built in Prince George.</p>
     </div>
     <div class="towns">{town_html}<span>Prince George, by project</span></div>
     <div class="area-grid">
-      <a class="area-card" href="/locations/cranbrook-septic"><h3>Cranbrook, Kimberley &amp; Wasa</h3><p>Gold Creek, Ta Ta Creek, Skookumchuck, Fort Steele, and Wardner.</p></a>
-      <a class="area-card" href="/locations/fernie-sparwood-septic"><h3>Fernie &amp; Sparwood</h3><p>Elk Valley acreages, plus Jaffray and Baynes Lake.</p></a>
-      <a class="area-card" href="/locations/golden-radium-invermere-septic"><h3>Invermere, Radium &amp; Golden</h3><p>Columbia Valley lake and river property, and the highway towns between.</p></a>
+      <a class="area-card" href="/locations/cranbrook-septic"><h3>Cranbrook, Kimberley &amp; Wasa</h3><p>Including Gold Creek, Ta Ta Creek, Skookumchuck, Fort Steele, and Wardner.</p></a>
+      <a class="area-card" href="/locations/fernie-sparwood-septic"><h3>Fernie &amp; Sparwood</h3><p>The Elk Valley, Jaffray, and Baynes Lake.</p></a>
+      <a class="area-card" href="/locations/golden-radium-invermere-septic"><h3>Invermere, Radium &amp; Golden</h3><p>Lake, river, and rural properties in the Columbia Valley.</p></a>
     </div>
   </div>
 </section>
 <section class="section" id="about" style="background:#fff">
   <div class="wrap">
-    <h2>Clearflow Septic, Wasa</h2>
-    <p class="lede">You talk to the owner, and the owner is on site. We are based in Wasa and travel all across British Columbia. WorkSafeBC covered. Fully liability insured. You get a price before the digging starts.</p>
+    <h2>Work directly with the owner</h2>
+    <p class="lede">When you call Clearflow Septic, you talk to the owner, and the owner is on site for your project. You receive a price before any digging starts. We carry WorkSafeBC coverage and full liability insurance.</p>
   </div>
 </section>'''
     return body
@@ -613,17 +614,17 @@ def utilities_page():
         [("Home", "/"), ("Services", "/#services"), ("Utilities", "")],
         "City & municipal utilities",
         "Water, sewer, and storm tie-ins in the East Kootenay",
-        "Water lines, sanitary sewers, and storm connections. Based in Wasa. We travel all across British Columbia.",
+        "Excavation for water lines, sanitary sewer, and storm connections. Based in Wasa and available across British Columbia.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap">
-  <p>Water lines, sewer tie-ins, and storm trenches for homes and commercial sites. Based in Wasa. We travel all across British Columbia.</p>
+  <p>We excavate for new and replacement service lines at homes and commercial sites. Buried utilities are located before we dig.</p>
   <ul>
     <li>Water lines</li>
     <li>Sanitary and storm sewer tie-ins</li>
     <li>Municipal utility trenching</li>
   </ul>
-  <p>WorkSafeBC covered. Fully liability insured. Lines are located before we dig.</p>
+  <p>WorkSafeBC coverage and full liability insurance.</p>
   {cover_grid([
     ("city-sewer", "City Sewer Hookup", "", SEWER_SHOTS),
     ("city-waterline", "City Waterline", "", WATERLINE_SHOTS),
@@ -636,13 +637,13 @@ def installation_page():
         [("Home", "/"), ("Services", "/#services"), ("Installation", "")],
         "Septic installation",
         "Septic installation in the East Kootenay",
-        "Conventional fields, pressure distribution, sand mounds, and engineered systems. Based in Wasa. We travel all across British Columbia.",
+        "We install conventional fields, pressure distribution systems, sand mounds, and engineered systems. Based in Wasa and available across British Columbia.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap">
   {cover_grid([
-    ("pressure-distribution", "Pressure Distribution Timed Dosing", "Effluent is dosed evenly across the field.", PD_SHOTS),
-    ("prince-george", "Prince George Sand Mound", "High water table and well and waterbody setbacks.", PG_SHOTS),
+    ("pressure-distribution", "Pressure Distribution Timed Dosing", "Pumped in timed doses to spread effluent evenly across the field.", PD_SHOTS),
+    ("prince-george", "Prince George Sand Mound", "Built for a site with a high water table and setbacks to a well and water body.", PG_SHOTS),
     ("gold-creek", "Gold Creek Pressurized Sand Mound", "", GC_SHOTS),
     ("engineered-septic", "Engineered Septic System", "", ESS_SHOTS),
   ])}
@@ -654,16 +655,16 @@ def repairs_page():
         [("Home", "/"), ("Services", "/#services"), ("Repairs", "")],
         "Septic repairs & D-box locate",
         "Septic repair and D-box locate in the East Kootenay",
-        "A backup does not automatically mean a new system. Often it is a buried, clogged, or root-choked distribution box. Based in Wasa. We travel all across British Columbia.",
+        "A backup does not always mean you need a new system. We find the cause first, then recommend the repair. Based in Wasa and available across British Columbia.",
         quote_label="Request a diagnostic locate",
     )
     return f'''{hero}
 <section class="section" id="signs"><div class="wrap">
-  <p>A backup does not automatically mean a new system. Often it is a clogged buried D-box restricting effluent flow. A targeted repair can save a full replacement.</p>
+  <p>Many backups trace back to a distribution box (D-box) that is buried, clogged, or full of roots. When that is the cause, a targeted repair may avoid the cost of a full replacement.</p>
   <ul>
-    <li>Locate the buried box</li>
+    <li>Locate the buried distribution box</li>
     <li>Clear roots or replace cracked 4-inch pipe</li>
-    <li>Upgrade the riser so it can be serviced</li>
+    <li>Install a riser for easier access and maintenance</li>
   </ul>
   <div class="cta-row">
     <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
@@ -673,7 +674,7 @@ def repairs_page():
     ("wasa-lake", "Wasa Lake D-Box Repair", "", WASA_LAKE_SHOTS),
     ("riser-upgrades", "Riser Upgrades", "", REPAIR_SHOTS),
   ])}
-  <p class="note"><a href="/services/inspections">Sewer camera inspections</a> when the line needs to be seen before anyone digs. If the field will not take effluent with the box open, we say so.</p>
+  <p class="note">If we need to see inside the line before digging, we can run a <a href="/services/inspections">sewer camera inspection</a>. If the field is no longer accepting effluent, we will tell you and go over your options.</p>
 </div></section>'''
 
 
@@ -682,20 +683,20 @@ def inspections_page():
         [("Home", "/"), ("Services", "/#services"), ("Inspections", "")],
         "Inspections",
         "Sewer and septic camera inspections in the East Kootenay",
-        "Camera inspections and pipe locating. Find the problem before anyone guesses. Based in Wasa. We travel all across British Columbia.",
+        "Camera inspections and pipe locating to help find the problem before any digging starts. Based in Wasa and available across British Columbia.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap">
-  <p>We camera sewer and septic lines and locate the pipe. Useful before a dig, a backup, or a real estate deal.</p>
+  <p>We inspect sewer and septic lines by camera and locate the pipe from the surface. This is useful before excavation, when a line is backing up, or when a property is being bought or sold.</p>
   <ul>
     <li>Sewer and septic camera inspections</li>
     <li>Pipe locating</li>
     <li>Backup diagnosis</li>
   </ul>
   {cover_grid([
-    ("sewer-inspections", "Sewer & Septic Camera Inspections", "Camera and pipe locator.", INSPECT_SHOTS),
+    ("sewer-inspections", "Sewer & Septic Camera Inspections", "Camera and pipe locator on site.", INSPECT_SHOTS),
   ])}
-  <p class="note"><a href="/services/repairs">D-box repairs</a> if the camera shows a restriction.</p>
+  <p class="note">If the camera shows a restriction, see our <a href="/services/repairs">D-box repairs</a>.</p>
 </div></section>'''
 
 
@@ -704,24 +705,24 @@ def design_page():
         [("Home", "/"), ("Services", "/#services"), ("Site evaluation", "")],
         "Site evaluation & design",
         "Septic site evaluation in the East Kootenay",
-        "Test pits, setbacks, and a system that fits the lot. Based in Wasa. We travel all across British Columbia.",
+        "We look at the soil, setbacks, and layout of your property to help determine which type of system suits the site. Based in Wasa and available across British Columbia.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap prose">
   <h2>What we look at</h2>
   <ul>
-    <li>Soil in test pits — depth, texture, and where the groundwater sits</li>
+    <li>Soil depth and texture in test pits, and signs of groundwater</li>
     <li>Setbacks to wells, water bodies, buildings, and property lines</li>
-    <li>Slope and a place the machine can actually work</li>
-    <li>The house, the shop, and how many people the system has to serve</li>
-    <li>What is already in the ground, if this is a replacement</li>
+    <li>Slope and equipment access</li>
+    <li>The buildings and number of people the system needs to serve</li>
+    <li>The existing system, if this is a replacement</li>
   </ul>
-  <p>Conventional field, pressure distribution, or a sand mound. See the <a href="/services/installation">system photos</a>. A repair starts with a <a href="/services/repairs">D-box locate</a>.</p>
+  <p>Depending on the site, the system may be a conventional field, pressure distribution, or a sand mound. See our <a href="/services/installation">system photos</a> for examples. If you have an existing system that is backing up, start with a <a href="/services/repairs">D-box locate</a>.</p>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
-    ("/services/installation", "Installation", "The same crew comes back to build the system."),
-    ("/services/utilities", "Utility excavation", "If the lot is tying into city water or sewer instead."),
-    ("/projects", "Project photos", "Pressure beds and sand mounds we have already built."),
+    ("/services/installation", "Installation", "We can also build the system once the design is filed."),
+    ("/services/utilities", "Utility excavation", "For lots connecting to city water or sewer."),
+    ("/projects", "Project photos", "Pressure distribution systems and sand mounds we have built."),
 ])}</div>
 </section>'''
 
@@ -731,29 +732,29 @@ def realestate_page():
         [("Home", "/"), ("Services", "/#services"), ("Real estate", "")],
         "Real estate assessments",
         "Real estate septic assessments in the East Kootenay",
-        "Written notes and a repair-or-replace quote for rural sales. Based in Wasa. We travel all across British Columbia.",
+        "Written notes, photos, and a repair or replacement quote for rural property sales. Based in Wasa and available across British Columbia.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap prose">
-  <h2>Who asks for this</h2>
-  <p>Realtors, buyers, and sellers on acreages from Cranbrook to Golden. The lender, the lawyer, or the other side wants something on paper, and the subject date is not going to move itself. A phone description of “it percs, I think” is not that document.</p>
+  <h2>Who this is for</h2>
+  <p>Realtors, buyers, and sellers of rural properties from Cranbrook to Golden. A written assessment gives everyone involved the same information about the septic system before subjects are removed.</p>
   <h2>What you get</h2>
   <ul>
-    <li>A site visit booked around the subject date when we can make it</li>
-    <li>A look at the tank, the lids and risers, and obvious signs of backup or a wet field</li>
-    <li>A distribution box locate when finding it is what the deal turns on</li>
+    <li>A site visit scheduled around your subject removal date when possible</li>
+    <li>A check of the tank, lids, and risers, and for visible signs of backup or a wet field</li>
+    <li>A distribution box locate when needed</li>
     <li>Photos</li>
-    <li>Written notes: what we could see, repair versus replace, and a quote with a timeline</li>
+    <li>Written notes on what we observed, repair and replacement options, and a quote with a timeline</li>
   </ul>
-  <p>This is a contractor’s assessment of the system on that day. It is the notes and the number both sides can read. It is not a promise that a lender will accept it in place of whatever else their file asks for. If the visit shows the field is finished, we say so, and we can price the replacement.</p>
-  <p>Call with the subject-removal date first. If we cannot make it in time, we will say so.</p>
+  <p>This is a contractor's assessment of the system's condition on the day of the visit. Lenders and other parties may have their own requirements, so please check with them before booking. If the field appears to need replacement, we will tell you and can provide a price.</p>
+  <p>When you call, please have your subject removal date ready. We will let you know right away if we can meet it.</p>
   <div style="margin-top:22px">{figure("pg-log-home-1200", ALT["pg-log-home-1200"])}</div>
   <div style="margin-top:18px">{figure("repair-riser-upgrade-1200", ALT["repair-riser-upgrade-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
-    ("/services/repairs", "Repairs", "If the assessment turns into a d-box, pipe, or tank job."),
-    ("/services/installation", "Replacement", "If the field itself has to be rebuilt."),
-    ("/faq", "Common questions", "Cost, pump-outs, and what filing looks like in BC."),
+    ("/services/repairs", "Repairs", "Distribution box, pipe, and tank repairs."),
+    ("/services/installation", "Replacement", "When the field needs to be rebuilt."),
+    ("/faq", "Common questions", "Cost, pumping, and health authority filings in BC."),
 ])}</div>
 </section>'''
 
@@ -762,8 +763,8 @@ def projects_page():
     hero = page_hero(
         [("Home", "/"), ("Projects", "")],
         "Our work",
-        "Septic job photos from the East Kootenay",
-        "Pressure distribution, sand mounds, an engineered septic system, and D-box repairs.",
+        "Septic and utility projects",
+        "Photos from our pressure distribution, sand mound, engineered system, repair, and utility projects in the East Kootenay and Prince George.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap">
@@ -786,23 +787,23 @@ def cranbrook_page():
         [("Home", "/"), ("Service area", "/#coverage"), ("Cranbrook & Kimberley", "")],
         "East Kootenay",
         "Septic and utility excavation in Cranbrook, Kimberley, and Wasa",
-        "Home base is Wasa, between Cranbrook and Kimberley. Gold Creek, Ta Ta Creek, Skookumchuck, Fort Steele, and Wardner are the same run.",
+        "We are based in Wasa and regularly serve Cranbrook, Kimberley, Gold Creek, Ta Ta Creek, Skookumchuck, Fort Steele, and Wardner.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap prose">
-  <h2>The ground around Wasa</h2>
-  <p>Based in Wasa. Cranbrook, Kimberley, Gold Creek, Ta Ta Creek, Skookumchuck, Fort Steele, and Wardner. We also travel all across British Columbia. See the <a href="/services/installation#gold-creek">Gold Creek Pressurized Sand Mound</a>.</p>
+  <h2>Rural properties</h2>
+  <p>We install, repair, and assess septic systems on rural lots throughout the area. For a local example, see our <a href="/services/installation#gold-creek">Gold Creek Pressurized Sand Mound</a>.</p>
   <h2>In town: water, sewer, and storm</h2>
-  <p>Cranbrook and Kimberley lots that are on municipal services do not need a septic field. They need a trench. We excavate water lines, sanitary sewer tie-ins, storm connections, and other service trenching for houses and commercial sites, then backfill so the yard or the boulevard can be finished. See <a href="/services/utilities">city and municipal utilities</a>.</p>
-  <h2>What we do on this run</h2>
+  <p>Lots on municipal services need a service connection instead of a septic field. We excavate for water lines, sanitary sewer tie-ins, and storm connections at homes and commercial sites, then backfill so the surface can be finished. See <a href="/services/utilities">city and municipal utilities</a>.</p>
+  <h2>Services in this area</h2>
   <ul>
-    <li><a href="/services/installation">Septic installation</a> — conventional, timed-dose pressure distribution, and sand mounds</li>
-    <li><a href="/services/repairs">Repairs</a> — d-box locate, roots, pipe, risers, tank replacement</li>
-    <li><a href="/services/site-evaluation-design">Site evaluation</a> before anyone prices the wrong system</li>
-    <li><a href="/services/real-estate-assessments">Real estate assessments</a> when a rural sale is on the clock</li>
-    <li><a href="/services/utilities">Utility excavation</a> where the city services are at the lot</li>
+    <li><a href="/services/installation">Septic installation</a>: Conventional, pressure distribution, and sand mounds</li>
+    <li><a href="/services/repairs">Repairs</a>: D-box locates, root clearing, pipe, risers, and tank replacement</li>
+    <li><a href="/services/site-evaluation-design">Site evaluation</a>: Soil, setbacks, and system options for your lot</li>
+    <li><a href="/services/real-estate-assessments">Real estate assessments</a>: Written notes and a quote for rural sales</li>
+    <li><a href="/services/utilities">Utility excavation</a>: Water, sewer, and storm connections</li>
   </ul>
-  <p>Based in Wasa. We travel all across British Columbia. WorkSafeBC covered. Fully liability insured. Call <a href="tel:{TEL}">{PHONE}</a>.</p>
+  <p>We carry WorkSafeBC coverage and full liability insurance. Call <a href="tel:{TEL}">{PHONE}</a> to talk about your project.</p>
   <div style="margin-top:22px">{figure("gc-fence-1200", ALT["gc-fence-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
@@ -818,20 +819,20 @@ def fernie_page():
         [("Home", "/"), ("Service area", "/#coverage"), ("Fernie & Sparwood", "")],
         "Elk Valley",
         "Septic and utility excavation in Fernie, Sparwood, Jaffray, and Baynes Lake",
-        "The Elk Valley is part of the regular service area from our base in Wasa — mountain lots, valley homes, and the rural ground out to Jaffray and Baynes Lake.",
+        "The Elk Valley is part of our regular service area. We work on mountain lots, valley homes, and rural properties out to Jaffray and Baynes Lake.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap prose">
-  <h2>Elk Valley lots</h2>
-  <p>Fernie, Sparwood, Jaffray, and Baynes Lake. In-town lots need <a href="/services/utilities">water and sewer trenches</a>. Acreages need <a href="/services/installation">septic systems</a> or a <a href="/services/repairs">D-box repair</a>.</p>
-  <h2>What changes the design here</h2>
+  <h2>Rural and in-town properties</h2>
+  <p>For acreages, we <a href="/services/installation">install septic systems</a> and handle repairs, including <a href="/services/repairs">D-box repair</a>. For in-town lots, we excavate <a href="/services/utilities">water and sewer trenches</a>.</p>
+  <h2>What affects a system here</h2>
   <ul>
-    <li>Slope and where the field can sit without concentrating effluent at the low end</li>
+    <li>Slope, and where the field can be placed</li>
     <li>Setbacks to creeks, the Elk River, and wells</li>
-    <li>Shallow soils and seasonal water that push a system into pressure distribution or a mound</li>
+    <li>Shallow soils and seasonal water, which may call for pressure distribution or a sand mound</li>
     <li>Winter access for tanks, sand, and rock</li>
   </ul>
-  <p>Based in Wasa. Fernie and Sparwood are part of the regular East Kootenay run, and we travel all across British Columbia. WorkSafeBC covered. Fully liability insured.</p>
+  <p>We carry WorkSafeBC coverage and full liability insurance. Call <a href="tel:{TEL}">{PHONE}</a> to talk about your project.</p>
   <div style="margin-top:22px">{figure("pd-finished-1200", ALT["pd-finished-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
@@ -847,15 +848,15 @@ def columbia_page():
         [("Home", "/"), ("Service area", "/#coverage"), ("Columbia Valley", "")],
         "Columbia Valley",
         "Septic and utility excavation in Invermere, Radium, and Golden",
-        "Lake and river property from Invermere and Radium Hot Springs through to Golden, including the rural lots and highway communities between.",
+        "We serve lake, river, and rural properties throughout the Columbia Valley, including Canal Flats, Fairmont, Windermere, Invermere, Radium Hot Springs, and Golden.",
     )
     return f'''{hero}
 <section class="section"><div class="wrap prose">
   <h2>Wells, lakes, and setbacks</h2>
-  <p>Invermere, Radium, Golden, Windermere, Fairmont, and Canal Flats. Wells and water bodies decide the system: conventional field, pressure distribution, or a sand mound.</p>
-  <h2>Sales, shops, and town services</h2>
-  <p>A lot of Columbia Valley calls start as a sale. <a href="/services/real-estate-assessments">Real estate assessments</a> are written notes, photos, and a repair-or-replace quote while subjects are still open. If the town has water or sewer at the lot — Invermere, Radium, Golden — <a href="/services/utilities">utility excavation</a> covers the service trench. Rural repairs, including distribution box locates and tank replacement, are on the <a href="/services/repairs">repairs page</a>.</p>
-  <p>Based in Wasa. We travel all across British Columbia, including the Columbia Valley. WorkSafeBC covered. Fully liability insured. Call <a href="tel:{TEL}">{PHONE}</a>.</p>
+  <p>Many properties here are close to wells or water. Those setbacks, along with the soil, help determine whether a site suits a conventional field, pressure distribution, or a sand mound.</p>
+  <h2>Property sales, repairs, and town services</h2>
+  <p>Buying or selling? Our <a href="/services/real-estate-assessments">real estate assessments</a> include written notes, photos, and a repair or replacement quote. We also handle <a href="/services/repairs">rural repairs</a>, including distribution box locates and tank replacement. For lots on town water or sewer, we provide <a href="/services/utilities">utility excavation</a>.</p>
+  <p>We carry WorkSafeBC coverage and full liability insurance. Call <a href="tel:{TEL}">{PHONE}</a> to talk about your project.</p>
   <div style="margin-top:22px">{figure("pg-mound-done-1200", ALT["pg-mound-done-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
@@ -869,75 +870,80 @@ def columbia_page():
 FAQS = [
     (
         "How much does a septic system cost?",
-        "It depends on the system, the soil, the setbacks, and access. A gravity field on an easy lot costs less than a pressure distribution system or a sand mound that needs imported sand, pumps, and a control panel. We do not publish a single number that would be wrong for your ground. You get a firm quote after a site visit, before any digging starts.",
+        "Cost depends on the type of system, soil, setbacks, and site access. A gravity field on an easy lot generally costs less than a pressure distribution system or a sand mound, which can need imported sand, pumps, and a control panel. We provide a quote after a site visit and before any digging starts.",
     ),
     (
         "How long does a septic system last?",
-        "A conventional system that was built for the soil and then pumped on a sane schedule commonly lasts 20 to 30 years or more. Pumps, floats, and panels on a dosed system are wear items. They get serviced or replaced long before the field itself is finished. Roots, a buried distribution box, and a tank that was never given a riser shorten that life more often than the soil does.",
+        "A conventional system that suits the soil and is pumped regularly commonly lasts 20 to 30 years or more. Pumps, floats, and control panels usually need service or replacement sooner than the field. Roots, a neglected distribution box, and missed pumping can all shorten a system's life.",
     ),
     (
         "What are the signs a septic system is failing?",
-        "Slow drains in more than one fixture, sewage odour near the tank or the field, standing effluent or unusually green grass over the field, gurgling, or an alarm on a pump system. Sewage backing into the house means call now. A single slow sink is often just a drain, not a field.",
+        "Common signs include slow drains in more than one fixture, gurgling, sewage odour near the tank or field, standing water or unusually green grass over the field, or a pump alarm. If sewage is backing up into the house, call right away. One slow sink is often just a blocked drain.",
     ),
     (
         "Do you locate distribution boxes and clear roots?",
-        "Yes. A backup is often a buried, clogged, root-choked, or shifted distribution box, not a dead field. We locate the box and check whether the restriction is there, at a tank baffle, or in a cracked four-inch line. The repair can be a cleaning, a new box, new pipe, and a watertight riser so it can be serviced later. That often saves the existing field and is tens of thousands of dollars less than a full replacement. If the field itself is finished, we say so.",
+        "Yes. We locate the box and check whether the restriction is there, at the tank baffle, or in a damaged line. The repair may involve cleaning, a new box, new pipe, or a watertight riser for future access. This can cost far less than a full replacement when the field is still working. If it is not, we will tell you.",
     ),
     (
         "Do you camera inspect sewer and septic lines?",
-        "Yes. We run a sewer camera and locate the pipe so a backup is diagnosed before anyone digs. Based in Wasa, in the East Kootenay, and we travel all across British Columbia.",
+        "Yes. We run a sewer camera and locate the pipe to help diagnose a problem before digging.",
     ),
     (
         "Do you install sand mounds and pressure distribution systems?",
-        "Yes. Pressure distribution with timed dosing when the field needs an even, metered dose. Raised sand mounds when the water table is high or the setbacks to a well or a waterbody will not fit a conventional trench. Both are on the projects page, including a Gold Creek mound and a Prince George mound.",
+        "Yes. Pressure distribution uses timed doses to spread effluent evenly across the field. Sand mounds are often used where the water table is high or the soil is shallow. You can see examples from Gold Creek and Prince George on our projects page.",
     ),
     (
         "Do you dig municipal water and sewer lines?",
-        "Yes. Water service lines, sanitary sewer tie-ins, storm sewer connections, and other residential and commercial utility trenching are a core service, alongside septic. We work in the serviced towns in our area, including Cranbrook, Kimberley, Fernie, Sparwood, Invermere, and Golden. Buried utilities are located before we dig.",
+        "Yes. We excavate for water services, sanitary sewer tie-ins, storm connections, and other residential and commercial utility work. We work in Cranbrook, Kimberley, Fernie, Sparwood, Invermere, Golden, and other serviced communities in the area. Buried utilities are located before we dig.",
     ),
     (
         "Does septic work in BC need a health authority filing?",
-        "A new system, a replacement, or a repair that changes how the system works is filed with the regional health authority under the Sewerage System Regulation. In the East Kootenay that is Interior Health. Projects farther north, including Prince George, go through Northern Health. The regulation requires an Authorized Person to design and file the system. We scope the lot, build to the filed design, and keep photos and as-built notes of what was installed.",
+        "New systems, replacements, and repairs that change how a system works are generally filed with the regional health authority under BC's Sewerage System Regulation. In the East Kootenay, that is Interior Health. In Prince George, it is Northern Health. An Authorized Person completes the design and filing, and we build to the filed design.",
     ),
     (
         "Can I install my own septic system?",
-        "Not as a fully owner-built system. Under BC’s Sewerage System Regulation, design and filing are done by an Authorized Person. A homeowner can do some of the physical work on certain systems only under that person’s supervision. If you want the excavation and install handled, call us. If you already have an approved design, tell us and we can price the build.",
+        "Not entirely on your own. Under BC's Sewerage System Regulation, an Authorized Person must be responsible for the design and filing. A homeowner may be able to do some of the physical work under that person's supervision. If you already have a filed design, we can price the installation.",
     ),
     (
         "How often should a septic tank be pumped?",
-        "A common interval for an average house is every three to five years. Tank size, how many people live there, and a garbage disposal all move that number. If the lids are buried, the tank does not get pumped. Bringing risers to grade is often the first useful repair.",
+        "Every three to five years is common for an average house. Tank size, the number of people in the home, and garbage disposal use all affect the schedule. If your lids are buried, adding risers makes future pumping and inspection easier.",
     ),
     (
         "What do I get after an installation?",
-        "On a dosed system we check that the dose, the alarm, and the pump cycle match what the system was built to do. Every job leaves you with photos and as-built notes of the tanks, the piping, and the field. Health-authority paperwork follows the filing for that project.",
+        "You receive photos and as-built notes covering the tanks, piping, and field. On pumped systems, we also check the dose, alarm, and pump cycle against the design. Health authority paperwork follows the filing for your project.",
     ),
     (
         "Where are you based, and where do you work?",
-        "We are based in Wasa, in the East Kootenay. Day to day that means Cranbrook, Kimberley, Gold Creek, Ta Ta Creek, Skookumchuck, Fort Steele, Wardner, Jaffray, Baynes Lake, Fernie, Sparwood, Invermere, Radium, and Golden. We also travel all across British Columbia for septic installation, repairs, and utility excavation. A sand mound in Prince George is one of those jobs.",
+        "We are based in Wasa and regularly work throughout the East Kootenay, Elk Valley, and Columbia Valley. We also travel across British Columbia for installation, repair, and utility projects.",
     ),
     (
         "Are you insured?",
-        "Yes. Clearflow Septic is WorkSafeBC covered and fully liability insured. Ask and we will send the certificate. We do not advertise other trade certifications on this site.",
+        "Yes. We carry WorkSafeBC coverage and full liability insurance. We can send you a certificate on request.",
     ),
 ]
+
+
+def faq_answer_html(answer):
+    text = esc(answer)
+    return text.replace("projects page", '<a href="/projects">projects page</a>')
 
 
 def faq_page():
     hero = page_hero(
         [("Home", "/"), ("FAQ", "")],
         "FAQ",
-        "Straight answers on septic systems and utility work",
-        "Cost, mounds, distribution boxes, municipal tie-ins, filings, and insurance. If your question is really about your lot, call.",
+        "Septic and utility questions, answered",
+        "General information on cost, system types, repairs, filings, and insurance. For questions about your own property, please call.",
     )
     details = "\n".join(
-        f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQS
+        f'<details class="faq-item"><summary>{esc(q)}</summary><p>{faq_answer_html(a)}</p></details>' for q, a in FAQS
     )
     return f'''{hero}
 <section class="section"><div class="wrap faq">{details}</div>
 <div class="wrap" style="margin-top:28px">{cross([
-    ("/services/utilities", "Utilities", "Water, sewer, and storm trenches."),
-    ("/services/repairs", "Repairs", "D-box locate, roots, risers, and tanks."),
-    ("/services/real-estate-assessments", "Real estate", "Notes and a quote before subjects come off."),
+    ("/services/utilities", "Utilities", "Water, sewer, and storm connections."),
+    ("/services/repairs", "Repairs", "D-box locates, root clearing, risers, and tanks."),
+    ("/services/real-estate-assessments", "Real estate", "Written notes and a quote for property sales."),
 ])}</div>
 </section>'''
 
