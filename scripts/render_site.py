@@ -12,7 +12,7 @@ SITE = "https://www.clearflowseptic.ca"
 EMAIL = "Clearflowsepticbc@gmail.com"
 PHONE = "778-392-6313"
 TEL = "+17783926313"
-ASSET_V = "6"
+ASSET_V = "7"
 PHONE_SVG = (
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
     '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/>'
@@ -226,7 +226,6 @@ def footer():
     <div>
       <h2>Clearflow Septic</h2>
       <p>Septic installation, repairs, inspections, and utility excavation. Based in Wasa, serving the East Kootenay and travelling throughout British Columbia.</p>
-      <p>WorkSafeBC coverage and full liability insurance.</p>
     </div>
     <div>
       <h2>Services</h2>
@@ -262,7 +261,6 @@ def contact_block():
       <div class="contact-line"><strong>Phone / text</strong><a href="tel:{TEL}">{PHONE}</a></div>
       <div class="contact-line"><strong>Email</strong><a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="contact-line"><strong>Based in</strong><span>Wasa, BC — East Kootenay</span></div>
-      <div class="contact-line"><strong>Coverage</strong><span>WorkSafeBC coverage and full liability insurance.</span></div>
     </div>
     <form id="quote-form" action="https://formsubmit.co/{EMAIL}" method="POST">
       <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
@@ -555,7 +553,6 @@ def home():
   <div class="wrap hero-copy">
     <h1>Septic installation and repair in the East Kootenay</h1>
     <p class="lede">Clearflow Septic installs, repairs, and inspects septic systems, and excavates for water and sewer connections. Based in Wasa and available for projects across British Columbia.</p>
-    <p class="trust-line">WorkSafeBC coverage and full liability insurance.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="tel:{TEL}">Call {PHONE}</a>
       <a class="btn btn-ghost" href="#contact">Get a quote</a>
@@ -603,7 +600,7 @@ def home():
 <section class="section" id="about" style="background:#fff">
   <div class="wrap">
     <h2>Work directly with the owner</h2>
-    <p class="lede">When you call Clearflow Septic, you talk to the owner, and the owner is on site for your project. You receive a price before any digging starts. We carry WorkSafeBC coverage and full liability insurance.</p>
+    <p class="lede">When you call Clearflow Septic, you talk to the owner, and the owner is on site for your project. You receive a price before any digging starts.</p>
   </div>
 </section>'''
     return body
@@ -624,7 +621,6 @@ def utilities_page():
     <li>Sanitary and storm sewer tie-ins</li>
     <li>Municipal utility trenching</li>
   </ul>
-  <p>WorkSafeBC coverage and full liability insurance.</p>
   {cover_grid([
     ("city-sewer", "City Sewer Hookup", "", SEWER_SHOTS),
     ("city-waterline", "City Waterline", "", WATERLINE_SHOTS),
@@ -803,7 +799,7 @@ def cranbrook_page():
     <li><a href="/services/real-estate-assessments">Real estate assessments</a>: Written notes and a quote for rural sales</li>
     <li><a href="/services/utilities">Utility excavation</a>: Water, sewer, and storm connections</li>
   </ul>
-  <p>We carry WorkSafeBC coverage and full liability insurance. Call <a href="tel:{TEL}">{PHONE}</a> to talk about your project.</p>
+  <p>Call <a href="tel:{TEL}">{PHONE}</a> to talk about your project.</p>
   <div style="margin-top:22px">{figure("gc-fence-1200", ALT["gc-fence-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
@@ -832,7 +828,7 @@ def fernie_page():
     <li>Shallow soils and seasonal water, which may call for pressure distribution or a sand mound</li>
     <li>Winter access for tanks, sand, and rock</li>
   </ul>
-  <p>We carry WorkSafeBC coverage and full liability insurance. Call <a href="tel:{TEL}">{PHONE}</a> to talk about your project.</p>
+  <p>Call <a href="tel:{TEL}">{PHONE}</a> to talk about your project.</p>
   <div style="margin-top:22px">{figure("pd-finished-1200", ALT["pd-finished-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
@@ -856,7 +852,7 @@ def columbia_page():
   <p>Many properties here are close to wells or water. Those setbacks, along with the soil, help determine whether a site suits a conventional field, pressure distribution, or a sand mound.</p>
   <h2>Property sales, repairs, and town services</h2>
   <p>Buying or selling? Our <a href="/services/real-estate-assessments">real estate assessments</a> include written notes, photos, and a repair or replacement quote. We also handle <a href="/services/repairs">rural repairs</a>, including distribution box locates and tank replacement. For lots on town water or sewer, we provide <a href="/services/utilities">utility excavation</a>.</p>
-  <p>We carry WorkSafeBC coverage and full liability insurance. Call <a href="tel:{TEL}">{PHONE}</a> to talk about your project.</p>
+  <p>Call <a href="tel:{TEL}">{PHONE}</a> to talk about your project.</p>
   <div style="margin-top:22px">{figure("pg-mound-done-1200", ALT["pg-mound-done-1200"])}</div>
 </div>
 <div class="wrap" style="margin-top:28px">{cross([
@@ -898,11 +894,11 @@ FAQS = [
     ),
     (
         "Does septic work in BC need a health authority filing?",
-        "New systems, replacements, and repairs that change how a system works are generally filed with the regional health authority under BC's Sewerage System Regulation. In the East Kootenay, that is Interior Health. In Prince George, it is Northern Health. An Authorized Person completes the design and filing, and we build to the filed design.",
+        "Yes. New systems, replacements, and repairs that change how a system works are filed with the regional health authority under BC's Sewerage System Regulation. In the East Kootenay, that is Interior Health. In Prince George, it is Northern Health. We design the system and file it with the health authority, then build it to the filed design.",
     ),
     (
         "Can I install my own septic system?",
-        "Not entirely on your own. Under BC's Sewerage System Regulation, an Authorized Person must be responsible for the design and filing. A homeowner may be able to do some of the physical work under that person's supervision. If you already have a filed design, we can price the installation.",
+        "Not entirely on your own. Under BC's Sewerage System Regulation, the design and filing must be done by an Authorized Person. We can design and file your system with the health authority, and price the installation.",
     ),
     (
         "How often should a septic tank be pumped?",

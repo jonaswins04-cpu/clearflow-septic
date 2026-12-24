@@ -710,6 +710,45 @@ footer li { margin: 4px 0; }
   .svc-grid, .mosaic { grid-template-columns: 1fr; }
   .hero { min-height: 88svh; }
 }
+@media (min-width: 1024px) {
+  :root { --max: 1180px; --header: 72px; }
+  .wrap { width: min(var(--max), calc(100% - 80px)); }
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2rem; }
+  .page-hero h1 { font-size: 2.6rem; max-width: 22ch; }
+  .page-hero { padding: 56px 0 48px; }
+  .page-hero .lede, .hero .lede, .lede { max-width: 68ch; }
+  .section { padding: 80px 0; }
+  .section-head { margin-bottom: 28px; max-width: 68ch; }
+  .prose { max-width: 68ch; }
+  .section > .wrap > p,
+  .section > .wrap > ul { max-width: 68ch; }
+  .prose h2 { font-size: 1.7rem; }
+  .nav { gap: 28px; }
+  .nav-menu { gap: 4px 22px; }
+  .nav-menu > a, .nav-drop-btn, .nav-phone { padding: 8px 0; }
+  .btn, .nav-toggle, .nav-menu > a.nav-quote { border-radius: 4px; }
+  .hero { min-height: 640px; align-items: center; }
+  .hero-copy { max-width: 640px; padding: 72px 0; }
+  .hero h1 { max-width: 16ch; }
+  .home-cards { margin-top: 28px; }
+  .svc-grid, .home-cards, .area-grid, .cover-grid, .cross { gap: 20px; }
+  .home-cards { grid-template-columns: repeat(4, 1fr); }
+  .svc, .cover, .area-card, .cross a, form, .faq details { border-radius: 4px; }
+  .svc, .cover, .area-card, .cross a { height: 100%; }
+  .area-card { display: flex; flex-direction: column; padding: 22px; }
+  .cover h2 { font-size: 1.15rem; min-height: 2.6em; }
+  .cover-open picture, .cover-open img { height: 220px; }
+  .contact-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
+  .contact-grid > div:first-child { max-width: 42ch; }
+  form { padding: 28px; }
+  input, select, textarea { border-radius: 4px; }
+  .faq { max-width: 760px; }
+  .faq details { border-radius: 4px; padding: 16px 18px; margin-top: 12px; }
+  .faq details p { max-width: 68ch; }
+  .foot { gap: 32px; align-items: start; }
+  footer { padding: 56px 0 32px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
