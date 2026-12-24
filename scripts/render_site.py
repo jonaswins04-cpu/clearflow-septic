@@ -12,7 +12,7 @@ SITE = "https://www.clearflowseptic.ca"
 EMAIL = "Clearflowsepticbc@gmail.com"
 PHONE = "778-392-6313"
 TEL = "+17783926313"
-ASSET_V = "6"
+ASSET_V = "7"
 PHONE_SVG = (
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
     '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/>'
@@ -912,6 +912,10 @@ FAQS = [
         "Where are you based, and where do you work?",
         "We are based in Wasa and regularly work throughout the East Kootenay, Elk Valley, and Columbia Valley. We also travel across British Columbia for installation, repair, and utility projects.",
     ),
+    (
+        "Are you insured?",
+        "Yes. We carry WorkSafeBC coverage and full liability insurance. We can send you a certificate on request.",
+    ),
 ]
 
 
@@ -925,7 +929,7 @@ def faq_page():
         [("Home", "/"), ("FAQ", "")],
         "FAQ",
         "Septic and utility questions, answered",
-        "General information on cost, system types, repairs, and filings. For questions about your own property, please call.",
+        "General information on cost, system types, repairs, filings, and insurance. For questions about your own property, please call.",
     )
     details = "\n".join(
         f'<details class="faq-item"><summary>{esc(q)}</summary><p>{faq_answer_html(a)}</p></details>' for q, a in FAQS
